@@ -84,7 +84,28 @@ $(document).ready(function() {
                     stats[year][type]++;
                 });
                 
-                const sortedYears = Object.keys(stats).sort();
+                // The gprMax references whose citing papers make up this list,
+                // numbered as in the reference list on publications.shtml.
+                // The year each one was published is marked on the per-year
+                // chart; the note under the chart in publications.shtml
+                // repeats these, so keep the two in step.
+                const citedRefs = [
+                    { year: 2005, ref: 8 },
+                    { year: 2016, ref: 1 },
+                    { year: 2018, ref: 2 }
+                ];
+
+                // A continuous run of years rather than only those present in
+                // the data: 2005 has no citing papers (reference [8] itself
+                // appeared that year) but still needs a slot for its marker,
+                // and a gap year should read as a gap. Anything without a
+                // four-digit year keeps its own column at the end.
+                const statYears = Object.keys(stats);
+                const numericYears = statYears.filter(y => /^\d{4}$/.test(y)).map(Number)
+                    .concat(citedRefs.map(r => r.year));
+                const sortedYears = [];
+                for (let y = Math.min(...numericYears); y <= Math.max(...numericYears); y++) sortedYears.push(String(y));
+                statYears.filter(y => !/^\d{4}$/.test(y)).sort().forEach(y => sortedYears.push(y));
                 const sortedTypes = Array.from(allTypes).sort();
                 
                 // Categorical palette derived from the site's brand family
@@ -130,7 +151,7 @@ $(document).ready(function() {
                     const color = typeColors[type] || typeColors['Misc'];
                     return {
                         label: type,
-                        data: sortedYears.map(year => stats[year][type] || 0),
+                        data: sortedYears.map(year => (stats[year] || {})[type] || 0),
                         backgroundColor: color,
                         // Surface-coloured border = a visible gap between
                         // stacked segments (1px, not 2, so one-publication
@@ -163,10 +184,68 @@ $(document).ready(function() {
                     document.fonts.load('400 12px "IBM Plex Sans"'),
                     document.fonts.load('700 12px "IBM Plex Sans"')
                 ]).catch(function () { }).then(function () {
+                    // Marks the year each cited reference was published: a dashed
+                    // rule up the middle of that year's slot, labelled with the
+                    // reference number in the band the title's bottom padding
+                    // leaves free. Dashed and in text ink so it reads as an
+                    // annotation, not as another gridline. Drawn before the
+                    // bars, so it shows above them and never crosses the data.
+                    const citedRefMarkers = {
+                        id: 'citedRefMarkers',
+                        beforeDatasetsDraw(chart) {
+                            const { ctx, chartArea, scales: { x } } = chart;
+                            // Inks are read on every draw, not once at
+                            // creation: the theme switch repaints this chart
+                            // in place and the markers have to follow it.
+                            const style = getComputedStyle(document.body);
+                            ctx.save();
+                            ctx.lineWidth = 1;
+                            ctx.setLineDash([4, 3]);
+                            ctx.strokeStyle = style.getPropertyValue('--text-secondary').trim() || '#5b5670';
+                            ctx.fillStyle = style.getPropertyValue('--text').trim() || '#1c1b2e';
+                            ctx.font = `600 ${Chart.defaults.font.size}px ${Chart.defaults.font.family}`;
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'bottom';
+                            citedRefs.forEach(r => {
+                                const i = chart.data.labels.indexOf(String(r.year));
+                                if (i < 0) { return; }
+                                const px = Math.round(x.getPixelForValue(i)) + 0.5;
+                                ctx.beginPath();
+                                ctx.moveTo(px, chartArea.top);
+                                ctx.lineTo(px, chartArea.bottom);
+                                ctx.stroke();
+                                ctx.fillText(`[${r.ref}]`, px, chartArea.top - 5);
+                            });
+                            ctx.restore();
+                        }
+                    };
+
                     charts.push(new Chart(document.getElementById('pubChart'), {
                         type: 'bar',
                         data: { labels: sortedYears, datasets: datasets },
-                        options: { responsive: true, maintainAspectRatio: true, plugins: { title: { display: true, text: 'Publications per year by type' }, legend: { position: 'bottom' } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Number of publications' } } } }
+                        plugins: [citedRefMarkers],
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            plugins: {
+                                // The extra bottom padding is the band the
+                                // marker labels sit in.
+                                title: { display: true, text: 'Publications per year by type', padding: { top: 10, bottom: 26 } },
+                                legend: { position: 'bottom' },
+                                tooltip: {
+                                    callbacks: {
+                                        footer: items => {
+                                            const r = citedRefs.find(c => String(c.year) === items[0].label);
+                                            return r ? `Reference [${r.ref}] published in ${r.year}` : '';
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: { stacked: true },
+                                y: { stacked: true, beginAtZero: true, title: { display: true, text: 'Number of publications' } }
+                            }
+                        }
                     }));
 
                     // ---- Subject and journal breakdowns ----
