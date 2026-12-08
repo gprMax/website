@@ -46,8 +46,8 @@ bib: true
 	<div class="chart-main">
 	    <canvas id="pubChart"></canvas>
 	</div>
-	<p class="chart-note">Dashed lines mark the years the cited references were published: [8]&nbsp;in&nbsp;2005, [1]&nbsp;in&nbsp;2016
-		and&nbsp;[2]&nbsp;in&nbsp;2018.</p>
+	<p class="chart-note">Dashed lines mark the years the cited references were published:
+		[8]&nbsp;original&nbsp;paper&nbsp;(2005), [1]&nbsp;open&nbsp;source&nbsp;(2016) and [2]&nbsp;GPU&nbsp;(2018).</p>
 
 	<div class="chart-row">
 	    <div class="chart-half">

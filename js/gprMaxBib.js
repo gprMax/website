@@ -87,12 +87,13 @@ $(document).ready(function() {
                 // The gprMax references whose citing papers make up this list,
                 // numbered as in the reference list on publications.shtml.
                 // The year each one was published is marked on the per-year
-                // chart; the note under the chart in publications.shtml
-                // repeats these, so keep the two in step.
+                // chart, with a few words on what the paper was; the note
+                // under the chart in publications.shtml repeats these, so
+                // keep the two in step.
                 const citedRefs = [
-                    { year: 2005, ref: 8 },
-                    { year: 2016, ref: 1 },
-                    { year: 2018, ref: 2 }
+                    { year: 2005, ref: 8, what: 'Original paper' },
+                    { year: 2016, ref: 1, what: 'Open source' },
+                    { year: 2018, ref: 2, what: 'GPU' }
                 ];
 
                 // A continuous run of years rather than only those present in
@@ -185,11 +186,37 @@ $(document).ready(function() {
                     document.fonts.load('700 12px "IBM Plex Sans"')
                 ]).catch(function () { }).then(function () {
                     // Marks the year each cited reference was published: a dashed
-                    // rule up the middle of that year's slot, labelled with the
-                    // reference number in the band the title's bottom padding
-                    // leaves free. Dashed and in text ink so it reads as an
-                    // annotation, not as another gridline. Drawn before the
-                    // bars, so it shows above them and never crosses the data.
+                    // rule up the middle of that year's slot, labelled in the
+                    // band the title's bottom padding leaves free with the
+                    // reference number and, beneath it, what the paper was.
+                    // Dashed and in text ink so it reads as an annotation, not
+                    // as another gridline. Drawn before the bars, so it shows
+                    // above them and never crosses the data.
+                    const markerFont = weight => `${weight} ${Chart.defaults.font.size}px ${Chart.defaults.font.family}`;
+                    const markerLine = Math.round(Chart.defaults.font.size * 1.25);
+
+                    // The descriptions only go on when none would touch its
+                    // neighbour or run off the canvas: [1] and [2] sit two
+                    // slots apart, which on a phone is narrower than the
+                    // words. Otherwise the numbers stand alone and the note
+                    // under the chart carries the rest. Worked out from the
+                    // canvas width, not the laid-out axis, because the title
+                    // padding that makes room for the second line has to be
+                    // known before layout; 60 is the y-axis and its title.
+                    const descriptionsFit = chart => {
+                        const slot = (chart.width - 60) / chart.data.labels.length;
+                        chart.ctx.save();
+                        chart.ctx.font = markerFont(400);
+                        const spans = citedRefs.map(r => {
+                            const centre = 60 + (chart.data.labels.indexOf(String(r.year)) + 0.5) * slot;
+                            const half = chart.ctx.measureText(r.what).width / 2;
+                            return [centre - half, centre + half];
+                        }).sort((a, b) => a[0] - b[0]);
+                        chart.ctx.restore();
+                        return spans[0][0] >= 0 && spans[spans.length - 1][1] <= chart.width
+                            && spans.every((span, i) => i === 0 || span[0] - spans[i - 1][1] >= 10);
+                    };
+
                     const citedRefMarkers = {
                         id: 'citedRefMarkers',
                         beforeDatasetsDraw(chart) {
@@ -201,9 +228,11 @@ $(document).ready(function() {
                             ctx.save();
                             ctx.lineWidth = 1;
                             ctx.setLineDash([4, 3]);
-                            ctx.strokeStyle = style.getPropertyValue('--text-secondary').trim() || '#5b5670';
-                            ctx.fillStyle = style.getPropertyValue('--text').trim() || '#1c1b2e';
-                            ctx.font = `600 ${Chart.defaults.font.size}px ${Chart.defaults.font.family}`;
+                            const secondary = style.getPropertyValue('--text-secondary').trim() || '#5b5670';
+                            const primary = style.getPropertyValue('--text').trim() || '#1c1b2e';
+                            const described = descriptionsFit(chart);
+                            const base = chartArea.top - 8;
+                            ctx.strokeStyle = secondary;
                             ctx.textAlign = 'center';
                             ctx.textBaseline = 'bottom';
                             citedRefs.forEach(r => {
@@ -214,7 +243,14 @@ $(document).ready(function() {
                                 ctx.moveTo(px, chartArea.top);
                                 ctx.lineTo(px, chartArea.bottom);
                                 ctx.stroke();
-                                ctx.fillText(`[${r.ref}]`, px, chartArea.top - 5);
+                                ctx.font = markerFont(600);
+                                ctx.fillStyle = primary;
+                                ctx.fillText(`[${r.ref}]`, px, described ? base - markerLine : base);
+                                if (described) {
+                                    ctx.font = markerFont(400);
+                                    ctx.fillStyle = secondary;
+                                    ctx.fillText(r.what, px, base);
+                                }
                             });
                             ctx.restore();
                         }
@@ -229,14 +265,19 @@ $(document).ready(function() {
                             maintainAspectRatio: true,
                             plugins: {
                                 // The extra bottom padding is the band the
-                                // marker labels sit in.
-                                title: { display: true, text: 'Publications per year by type', padding: { top: 10, bottom: 26 } },
+                                // marker labels sit in: one line of text, or
+                                // two where the descriptions are shown.
+                                title: {
+                                    display: true,
+                                    text: 'Publications per year by type',
+                                    padding: ctx => ({ top: 10, bottom: 29 + (descriptionsFit(ctx.chart) ? markerLine : 0) })
+                                },
                                 legend: { position: 'bottom' },
                                 tooltip: {
                                     callbacks: {
                                         footer: items => {
                                             const r = citedRefs.find(c => String(c.year) === items[0].label);
-                                            return r ? `Reference [${r.ref}] published in ${r.year}` : '';
+                                            return r ? `[${r.ref}] ${r.what}, published ${r.year}` : '';
                                         }
                                     }
                                 }
