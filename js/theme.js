@@ -61,17 +61,20 @@
 		return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
 	}
 
+	// Storage may be blocked or read-only. Keep this page's choice in memory.
+	var currentMode = stored();
 	btn.hidden = false;
-	apply(stored());
+	apply(currentMode);
 
 	btn.addEventListener('click', function () {
-		apply(order[(order.indexOf(stored()) + 1) % order.length]);
+		currentMode = order[(order.indexOf(currentMode) + 1) % order.length];
+		apply(currentMode);
 	});
 
 	// While in Auto, follow the OS if it changes underneath us.
 	if (window.matchMedia) {
 		var mq = window.matchMedia('(prefers-color-scheme: dark)');
-		var onChange = function () { if (stored() === 'auto') { apply('auto'); } };
+		var onChange = function () { if (currentMode === 'auto') { apply('auto'); } };
 		if (mq.addEventListener) { mq.addEventListener('change', onChange); }
 		else if (mq.addListener) { mq.addListener(onChange); }
 	}
