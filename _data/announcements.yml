@@ -9,6 +9,15 @@
 #
 # `tag: New` renders the accent pill. `href` is the archive anchor.
 
+- title: Workshop at China University of Geosciences
+  date: 2026-12-20
+  href: /news.shtml#cug-workshop-2026
+  summary: >-
+    Three days in Wuhan on GPR, the FDTD method and modelling with gprMax, 30 November to 2 December 2026.
+  links:
+    - text: Read more
+      href: /news.shtml#cug-workshop-2026
+
 - title: 'gprMax v4.0.0 &ldquo;Caol Ila&rdquo; released'
   date: 2026-09-15
   tag: New

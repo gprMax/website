@@ -997,6 +997,48 @@ figcaption {
     }
 }
 
+/* Photographs in a news item. One on its own leads the item and runs the
+   width of the column. A pair is supporting material: two smaller
+   pictures side by side at every width, together no wider than the text
+   they sit under. These are blocks, not the shrink-to-fit table used for
+   floated figures, so a picture fills its column whatever its own pixel
+   size. */
+figure.news-photo,
+.news-photos {
+    margin: 6px 0 18px 0;
+}
+
+figure.news-photo,
+.news-photos figure {
+    display: block;
+}
+
+.news-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: var(--measure);
+}
+
+.news-photos figure {
+    margin: 0;
+}
+
+figure.news-photo img,
+.news-photos img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+figure.news-photo figcaption,
+.news-photos figcaption {
+    display: block;
+    /* A caption that runs just over one line otherwise leaves one word
+       alone on the second. */
+    text-wrap: balance;
+}
+
 /* Repeated organisation marks in the news archive (the Summer of Code
    logo heads three items): a mark, not an illustration. */
 figure.figure-mark img {

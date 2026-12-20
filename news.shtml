@@ -19,7 +19,7 @@ body_id: news
 
 			<nav class="year-index" aria-label="Jump to year">
 				<span class="year-index-label">Jump to</span>
-				<a href="#v4-release">2026</a>
+				<a href="#cug-workshop-2026">2026</a>
 				<a href="#iwagpr2025">2025</a>
 				<a href="#google-summer-of-code-2024">2024</a>
 				<a href="#google-summer-of-code-2023">2023</a>
@@ -29,6 +29,47 @@ body_id: news
 				<a href="#v3-1-release">2017</a>
 				<a href="#cpc-paper">2016</a>
 			</nav>
+			<h2 id="cug-workshop-2026">Three-day workshop at China University of Geosciences (Wuhan)<span class="subtitle">20-Dec-2026</span></h2>
+
+			<p>We ran a three-day workshop on gprMax at China University of Geosciences (Wuhan) from
+				30 November to 2 December 2026.</p>
+
+			{%- comment %} First picture on the page, so not lazy-loaded. Sizes follow .main-col: 805px beside the sidebar, the measure once stacked. The pair below is always half the measure each. {% endcomment %}
+			<figure class="news-photo">
+				<img src="{{ '/images/news/cug-workshop-2026-group-960.webp' | relative_url }}"
+					srcset="{{ '/images/news/cug-workshop-2026-group-640.webp' | relative_url }} 640w, {{ '/images/news/cug-workshop-2026-group-960.webp' | relative_url }} 960w, {{ '/images/news/cug-workshop-2026-group-1280.webp' | relative_url }} 1280w"
+					sizes="(min-width: 1101px) 805px, (min-width: 660px) 600px, calc(100vw - 32px)"
+					alt="Workshop participants and presenters standing together on a stage, in front of a screen showing the gprMax logo"
+					width="1280" height="721" decoding="async" />
+				<figcaption>Participants and presenters at the workshop</figcaption>
+			</figure>
+
+			<p>The workshop began with an introduction to ground-penetrating radar (GPR), including what decides
+				whether a survey can work, and the fundamentals of the finite-difference time-domain (FDTD) method.
+				We then introduced gprMax and worked through example models, before moving on to more advanced
+				modelling concepts.</p>
+
+			<div class="news-photos">
+				<figure>
+					<img loading="lazy" decoding="async" src="{{ '/images/news/cug-workshop-2026-intro-800.webp' | relative_url }}"
+						srcset="{{ '/images/news/cug-workshop-2026-intro-480.webp' | relative_url }} 480w, {{ '/images/news/cug-workshop-2026-intro-800.webp' | relative_url }} 800w"
+						sizes="(min-width: 660px) 293px, calc(50vw - 23px)"
+						alt="Antonis Giannopoulos gesturing towards a slide titled Five things decide whether a survey can work"
+						width="800" height="533" />
+					<figcaption>Prof Antonis Giannopoulos giving the introduction to GPR</figcaption>
+				</figure>
+				<figure>
+					<img loading="lazy" decoding="async" src="{{ '/images/news/cug-workshop-2026-model-800.webp' | relative_url }}"
+						srcset="{{ '/images/news/cug-workshop-2026-model-480.webp' | relative_url }} 480w, {{ '/images/news/cug-workshop-2026-model-800.webp' | relative_url }} 800w"
+						sizes="(min-width: 660px) 293px, calc(50vw - 23px)"
+						alt="Craig Warren at a lectern, looking up at a projected gprMax model of a cylinder in soil"
+						width="800" height="533" />
+					<figcaption>Dr Craig Warren setting up a model of a cylinder buried in soil</figcaption>
+				</figure>
+			</div>
+
+			<p>Our thanks to our hosts at China University of Geosciences, and to everyone who took part.</p>
+
 			<h2 id="v4-release">gprMax v4.0.0 &ldquo;Caol Ila&rdquo; released<span class="subtitle">15-Sep-2026</span></h2>
 
 			<div class="release-note">
