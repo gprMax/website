@@ -38,24 +38,13 @@ html[data-theme='dark'] body {
 
 /* ------------------------------------------------------------ page --- */
 
-#main-content h1.map-title {
-	font-family: var(--font-display);
-	font-size: 1.8em;
-	color: var(--ump-purple);
-	margin: 0 0 6px 0;
-	padding: 0;
-}
-
-#main-content p.map-intro {
-	font-family: var(--font-sans);
-	font-size: 1em;
-	max-width: 60em;
-	margin: 0 0 18px 0;
-}
+/* The title and the intro are the site's ordinary h1 and .page-lede
+   (main.css). They had rules of their own here, which is how this page
+   came to have a smaller h1 than the rest of the site on a desktop, a
+   larger one on a phone, and a 141-character line. */
 
 #main-content p.map-foot {
-	font-family: var(--font-sans);
-	font-size: 0.75em;
+	font-size: var(--text-xs);
 	color: var(--ump-grey);
 	margin: 12px 0 0 0;
 }
@@ -117,7 +106,7 @@ html[data-theme='dark'] body {
 .ump-count .n {
 	display: block;
 	font-family: var(--font-display);
-	font-size: 22px;
+	font-size: 1.45rem;	/* the sidebar's .stat-value */
 	line-height: 1;
 	color: var(--ump-purple);
 	font-variant-numeric: tabular-nums;
@@ -126,7 +115,7 @@ html[data-theme='dark'] body {
 .ump-count .l {
 	display: block;
 	margin-top: 5px;
-	font-size: 10px;
+	font-size: var(--text-2xs);
 	letter-spacing: 0.09em;
 	text-transform: uppercase;
 	color: var(--ump-grey);
@@ -153,7 +142,7 @@ html[data-theme='dark'] body {
 
 .ump-seg button {
 	font: inherit;
-	font-size: 12px;
+	font-size: var(--text-sm);
 	padding: 6px 13px;
 	background: var(--ump-paper);
 	color: var(--ump-grey);
@@ -170,27 +159,31 @@ html[data-theme='dark'] body {
 	font-weight: 700;
 }
 
+/* The primary action wears the site's accent, the same fill as the
+   sidebar's Download button and its "Add your pin" link to this page. It
+   was heading purple, which made the one button appear in two colours
+   depending on which page you met it on. */
 .ump-btn {
 	font: inherit;
-	font-size: 12.5px;
+	font-size: var(--text-sm);
 	font-weight: 700;
-	padding: 7px 16px;
+	padding: 6px 14px;
 	border: 1px solid transparent;
 	border-radius: var(--radius-pill);
-	background: var(--ump-purple);
-	color: var(--ump-paper);
+	background: var(--accent);
+	color: var(--accent-text);
 	cursor: pointer;
 }
 
-.ump-btn:hover { opacity: 0.85; }
-.ump-btn[disabled] { opacity: 0.45; cursor: default; }
+.ump-btn:hover { filter: brightness(1.08); }
+.ump-btn[disabled] { opacity: 0.45; cursor: default; filter: none; }
 
 .ump-btn.ump-ghost {
 	background: var(--ump-paper);
 	border-color: var(--ump-hair);
 	color: var(--ump-purple);
 }
-.ump-btn.ump-ghost:hover { background: var(--surface); opacity: 1; }
+.ump-btn.ump-ghost:hover { background: var(--surface); filter: none; }
 
 .ump-btn.ump-link {
 	background: none;
@@ -200,7 +193,7 @@ html[data-theme='dark'] body {
 	padding: 6px 3px;
 	text-decoration: underline;
 }
-.ump-btn.ump-link:hover { color: var(--ump-purple); opacity: 1; }
+.ump-btn.ump-link:hover { color: var(--ump-purple); filter: none; }
 
 #usermap-wrap button:focus-visible,
 #usermap-wrap input:focus-visible {
@@ -221,14 +214,14 @@ html[data-theme='dark'] body {
 
 #ump-add h2 {
 	font-family: var(--font-display);
-	font-size: 15px;
+	font-size: 1rem;
 	margin: 0 0 4px 0;
 	padding: 0;
 	color: var(--ump-purple);
 }
 
 .ump-hint {
-	font-size: 12px;
+	font-size: var(--text-xs);
 	color: var(--ump-grey);
 	line-height: 1.5;
 	margin: 0 0 13px 0;
@@ -239,7 +232,7 @@ html[data-theme='dark'] body {
 .ump-field label,
 .ump-consent label {
 	display: block;
-	font-size: 10px;
+	font-size: var(--text-2xs);
 	letter-spacing: 0.09em;
 	text-transform: uppercase;
 	color: var(--ump-grey);
@@ -249,7 +242,7 @@ html[data-theme='dark'] body {
 .ump-field input[type="text"] {
 	width: 100%;
 	font: inherit;
-	font-size: 13px;
+	font-size: var(--text-sm);
 	padding: 8px 10px;
 	border: 1px solid var(--ump-hair);
 	border-radius: var(--radius-sm);
@@ -263,7 +256,7 @@ html[data-theme='dark'] body {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	font-size: 11px;
+	font-size: var(--text-2xs);
 	color: var(--ump-grey);
 	margin: 12px 0;
 }
@@ -291,7 +284,7 @@ html[data-theme='dark'] body {
 }
 .ump-consent input { margin-top: 2px; flex: none; }
 .ump-consent label {
-	font-size: 12px;
+	font-size: var(--text-xs);
 	letter-spacing: 0;
 	text-transform: none;
 	color: var(--ump-grey);
@@ -305,7 +298,7 @@ html[data-theme='dark'] body {
 	border-radius: var(--radius-sm);
 	padding: 10px 12px;
 	margin-bottom: 12px;
-	font-size: 12.5px;
+	font-size: var(--text-sm);
 	line-height: 1.5;
 	color: var(--ump-grey);
 }
@@ -318,7 +311,7 @@ html[data-theme='dark'] body {
 
 .ump-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-.ump-msg { font-size: 12px; line-height: 1.5; margin: 10px 0 0 0; }
+.ump-msg { font-size: var(--text-xs); line-height: 1.5; margin: 10px 0 0 0; }
 .ump-msg.err { color: var(--ump-err); }
 .ump-msg.ok { color: var(--ump-ok); }
 
@@ -332,7 +325,7 @@ html[data-theme='dark'] body {
 	display: none;
 	align-items: center;
 	gap: 13px;
-	font-size: 13px;
+	font-size: var(--text-sm);
 	max-width: calc(100% - 28px);
 }
 #usermap-wrap.picking #ump-picking { display: flex; }
@@ -360,6 +353,14 @@ html[data-theme='dark'] body {
 
 /* ------------------------------------------------------------ popups --- */
 
+/* Leaflet draws its popups and controls white with fixed dark text. The
+   wrapper already took the heading colour for its text, which in dark
+   mode is pink -- on Leaflet's white, 1.9:1. Give them the page surface
+   so both follow the theme. */
+#usermap-wrap .leaflet-popup-content-wrapper,
+#usermap-wrap .leaflet-popup-tip {
+	background: var(--ump-paper);
+}
 #usermap-wrap .leaflet-popup-content-wrapper {
 	border-radius: var(--radius);
 	border: 1px solid var(--ump-hair);
@@ -367,15 +368,37 @@ html[data-theme='dark'] body {
 }
 #usermap-wrap .leaflet-popup-content {
 	margin: 11px 14px;
-	font-size: 13px;
+	font-size: var(--text-sm);
 	line-height: 1.5;
+}
+#usermap-wrap .leaflet-container a.leaflet-popup-close-button {
+	color: var(--ump-grey);
+}
+
+#usermap-wrap .leaflet-bar {
+	border-color: var(--border-strong);
+}
+#usermap-wrap .leaflet-bar a {
+	background-color: var(--ump-paper);
+	color: var(--ump-purple);
+	border-bottom-color: var(--ump-hair);
+	font-family: var(--font-sans);
+}
+#usermap-wrap .leaflet-bar a:hover,
+#usermap-wrap .leaflet-bar a:focus {
+	background-color: var(--surface);
+}
+#usermap-wrap .leaflet-bar a.leaflet-disabled {
+	background-color: var(--surface);
+	color: var(--ump-grey);
+	opacity: 0.6;
 }
 .ump-pop-where { display: block; font-weight: 700; margin-bottom: 3px; }
 .ump-pop-note { display: block; color: var(--ump-grey); }
 .ump-pop-when {
 	display: block;
 	margin-top: 6px;
-	font-size: 10px;
+	font-size: var(--text-2xs);
 	letter-spacing: 0.06em;
 	color: var(--ump-grey);
 }

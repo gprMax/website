@@ -1,20 +1,26 @@
 <div id="footer">
+	{%- comment -%}
+	  The logos are WebP at twice their display height, lazy-loaded, and
+	  carry width/height so the row keeps its shape before they arrive.
+	  Lazy also means the hidden half of each light/dark pair is never
+	  fetched. The original PNGs are still in images/ for other uses.
+	{%- endcomment %}
 	<div class="footer-logos">
-		<a href="https://www.ed.ac.uk"><img class="invert-dark" src="{{ '/images/logo_UoE.png' | relative_url }}" alt="The University of Edinburgh logo" height="36" /></a>
+		<a href="https://www.ed.ac.uk"><img class="invert-dark" src="{{ '/images/logo_UoE.webp' | relative_url }}" alt="The University of Edinburgh logo" width="167" height="40" loading="lazy" decoding="async" /></a>
 		<a href="https://www.northumbria.ac.uk">
-			<img class="nu-logo only-light" src="{{ '/images/logo_NU_v2.png' | relative_url }}" alt="Northumbria University logo" height="38" />
-			<img class="nu-logo only-dark" src="{{ '/images/logo_NU_v2-dark.png' | relative_url }}" alt="" aria-hidden="true" height="38" />
+			<img class="nu-logo only-light" src="{{ '/images/logo_NU_v2.webp' | relative_url }}" alt="Northumbria University logo" width="132" height="43" loading="lazy" decoding="async" />
+			<img class="nu-logo only-dark" src="{{ '/images/logo_NU_v2-dark.webp' | relative_url }}" alt="" aria-hidden="true" width="132" height="43" loading="lazy" decoding="async" />
 		</a>
 		<a href="https://www.must.edu.mo/en">
-			<img class="must-logo only-light" src="{{ '/images/logo_MUST.png' | relative_url }}" alt="Macau University of Science and Technology logo" height="44" />
-			<img class="must-logo only-dark" src="{{ '/images/logo_MUST-dark.png' | relative_url }}" alt="" aria-hidden="true" height="44" />
+			<img class="must-logo only-light" src="{{ '/images/logo_MUST.webp' | relative_url }}" alt="Macau University of Science and Technology logo" width="228" height="44" loading="lazy" decoding="async" />
+			<img class="must-logo only-dark" src="{{ '/images/logo_MUST-dark.webp' | relative_url }}" alt="" aria-hidden="true" width="228" height="44" loading="lazy" decoding="async" />
 		</a>
-		<a href="https://www.google.com"><img src="{{ '/images/logo_google.png' | relative_url }}" alt="Google logo" height="30" /></a>
+		<a href="https://www.google.com"><img src="{{ '/images/logo_google.webp' | relative_url }}" alt="Google logo" width="107" height="36" loading="lazy" decoding="async" /></a>
 		<a href="https://summerofcode.withgoogle.com/">
-			<img class="gsoc-logo only-light" src="{{ '/images/logo_GSoC.png' | relative_url }}" alt="Google Summer of Code logo" height="30" />
-			<img class="gsoc-logo only-dark" src="{{ '/images/logo_GSoC-dark.png' | relative_url }}" alt="" aria-hidden="true" height="30" />
+			<img class="gsoc-logo only-light" src="{{ '/images/logo_GSoC.webp' | relative_url }}" alt="Google Summer of Code logo" width="184" height="30" loading="lazy" decoding="async" />
+			<img class="gsoc-logo only-dark" src="{{ '/images/logo_GSoC-dark.webp' | relative_url }}" alt="" aria-hidden="true" width="184" height="30" loading="lazy" decoding="async" />
 		</a>
-		<a href="https://zulip.com/"><img src="{{ '/images/logo_zulip.svg' | relative_url }}" alt="Zulip logo" height="30" /></a>
+		<a href="https://zulip.com/"><img src="{{ '/images/logo_zulip.svg' | relative_url }}" alt="Zulip logo" width="36" height="36" loading="lazy" decoding="async" /></a>
 	</div>
 	<p>Developed by researchers in the <a href="https://www.eng.ed.ac.uk">School of Engineering</a> at <a href="https://www.ed.ac.uk">The University of Edinburgh</a>, in the <a href="https://www.northumbria.ac.uk/about-us/academic-departments/mechanical-and-construction-engineering">School of Engineering, Physics, and Mathematics</a> at <a href="https://www.northumbria.ac.uk">Northumbria University</a>, and in the <a href="https://www.must.edu.mo/en/sklplar">State Key Laboratory of Lunar and Planetary Sciences</a> at <a href="https://www.must.edu.mo/en">Macau University of Science and Technology</a>.
 		Supported by <a href="https://www.google.com">Google</a> through six years of

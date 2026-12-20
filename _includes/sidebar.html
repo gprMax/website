@@ -3,8 +3,9 @@
   filtered to the last 12 months here, so the editorial rule is enforced
   rather than relying on someone remembering it.
 
-  Leaflet's stylesheet is NOT loaded here — it lives in <head> via the
-  layout's `leaflet` flag, so it no longer blocks the parser mid-document.
+  Leaflet is NOT loaded here, nor in <head>: js/usage-map.js fetches it
+  the first time the Usage map is actually on screen, so a phone, where
+  the panel starts collapsed, never downloads it at all.
 {%- endcomment -%}
 {%- assign today = 'now' | date: "%s" | plus: 0 -%}
 {%- assign cutoff = today | minus: 31536000 -%}
@@ -88,8 +89,8 @@
 	</div>
 
 	{%- comment -%}
-	Deferred, so they run after Leaflet (loaded in the layout head, also
-	deferred) and never block parsing of the page beside the panel.
+	Deferred, so they never block parsing of the page beside the panel.
+	usage-map.js loads Leaflet itself, on demand.
 	{%- endcomment %}
 	<script defer src="{{ '/js/usage-map.js' | relative_url }}"></script>
 	<script defer src="{{ '/js/gh-stats.js' | relative_url }}"></script>

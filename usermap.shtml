@@ -1,13 +1,14 @@
 ---
 title: "gprMax: Community map"
 description: "Where in the world gprMax is used. Add your own pin to the community map."
-body_id: news
+body_id: community-map
+leaflet: true
 markercluster: true
 ---
 
 
-			<h1 class="map-title">Where gprMax is used</h1>
-			<p class="map-intro">
+			<h1>Where gprMax is used</h1>
+			<p class="page-lede">
 				Every pin is one person who told us where they use gprMax. If you are not on the map yet,
 				add yourself &mdash; it takes a few seconds and needs no account. New pins are
 				checked before they appear.
@@ -98,4 +99,3 @@ markercluster: true
 			</p>
 
 			<div class="clear-left">&nbsp;</div>
-		</div>

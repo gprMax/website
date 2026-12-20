@@ -54,6 +54,26 @@
     --radius-lg: 12px;
     --radius-pill: 999px;
     --shell: 1220px;
+    --sidebar: 350px;
+    --sidebar-gap: 32px;
+
+    /* Type scale. Everything smaller than body text sits on one of four
+       steps; there were nineteen sizes between 9.6px and 15.2px before.
+         2xs   pills and tags (uppercase, tracked)
+         xs    captions, bylines, metadata
+         sm    secondary text, buttons, panel copy
+         md    sub-body: card titles, compact rows
+         (base 1rem is body text; headings set their own sizes)
+         lg    page ledes, h3 and panel headings */
+    --text-2xs: 0.6875rem;
+    --text-xs: 0.75rem;
+    --text-sm: 0.8125rem;
+    --text-md: 0.875rem;
+    --text-lg: 1.0625rem;
+
+    /* Line length for running text. A ch is the width of a zero, wider
+       than the average letter, so 62ch sets about 75-80 characters. */
+    --measure: 62ch;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -165,6 +185,16 @@ img {
     height: auto;
 }
 
+/* Form controls do not inherit type by default: without this the
+   DataTables search box and pager, and any button without its own rule,
+   render in the browser's Arial at 13.33px. */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
 /* Single-colour dark marks (e.g. the GitHub logo) disappear on the dark
    background; invert them when dark mode is active. */
 @media (prefers-color-scheme: dark) {
@@ -189,6 +219,13 @@ html[data-theme='dark'] .invert-dark {
     font-weight: 700;
     border-radius: 0 0 var(--radius) var(--radius);
     text-decoration: none;
+}
+
+/* a:link (section 7) outranks a bare class, which left the label in link
+   blue on the accent fill at 1.14:1. */
+.skip-link:link,
+.skip-link:visited {
+    color: var(--accent-text);
 }
 
 .skip-link:focus {
@@ -274,16 +311,16 @@ p.strap {
 }
 
 p.strap::first-line {
-    font-size: 0.68em;
+    font-size: var(--text-md);
     color: var(--link);
 }
 
 #floating-panel {
     float: right;
-    width: 350px;
+    width: var(--sidebar);
     /* the include sits directly after each page's h1, so a zero top margin
        lines the panel's top edge up with the first content block beside it */
-    margin: 0 0 20px 32px;
+    margin: 0 0 20px var(--sidebar-gap);
     padding: 0;
 }
 
@@ -307,7 +344,7 @@ p.strap::first-line {
     border-bottom: 1px solid var(--border);
     margin-bottom: 10px;
     padding: 8px 0;
-    font-size: 1.05rem;
+    font-size: var(--text-lg);
     color: var(--heading);
 }
 
@@ -339,7 +376,7 @@ p.strap::first-line {
 
 .stat-label {
     grid-column: 1;
-    font-size: 0.78rem;
+    font-size: var(--text-xs);
     color: var(--text-secondary);
     margin: 0;
     padding: 0;
@@ -348,7 +385,7 @@ p.strap::first-line {
 /* One-line per-day / per-month figures under each tile */
 .spark-tile .spark-sub {
     grid-column: 1 / -1;
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     color: var(--text-secondary);
     margin: 2px 0 0 0;
     padding: 0;
@@ -362,7 +399,7 @@ p.strap::first-line {
 
 /* Compact get-started panel at the top of the sidebar */
 .get-lede {
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
     line-height: 1.5;
     color: var(--text-secondary);
     max-width: none;
@@ -385,7 +422,7 @@ p.strap::first-line {
     background: var(--accent);
     color: var(--accent-text) !important;
     font-weight: 700;
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
     padding: 6px 14px;
     border-radius: var(--radius-pill);
     text-decoration: none !important;
@@ -396,16 +433,18 @@ p.strap::first-line {
 }
 
 .get-actions a:not(.btn-sm) {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     font-weight: 700;
 }
 
-/* Page strapline under the h1 */
-.page-lede {
-    font-size: 0.95rem;
-    line-height: 1.55;
-    color: var(--text-secondary);
-    max-width: 78ch;
+/* Page lede under the h1: the paragraph that says what the page (on the
+   home page, what gprMax) is. A step up from body text and in full text
+   ink -- it was smaller and greyer than the paragraphs it introduces. */
+#main-content .page-lede {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    color: var(--text);
+    max-width: var(--measure);
     padding: 0 0 16px 0;
 }
 
@@ -414,7 +453,7 @@ p.strap::first-line {
    it beside the floated sidebar rather than under it. */
 .year-index {
     display: flow-root;
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     line-height: 2;
     color: var(--text-secondary);
     margin: 0 0 6px 0;
@@ -444,7 +483,7 @@ p.strap::first-line {
 }
 
 .announce-feature-title {
-    font-size: 0.88rem;
+    font-size: var(--text-md);
     font-weight: 700;
     line-height: 1.4;
     max-width: none;
@@ -453,14 +492,14 @@ p.strap::first-line {
 }
 
 .announce-feature-title .hero-tag {
-    font-size: 0.6rem;
-    padding: 2px 7px;
+    font-size: var(--text-2xs);
+    padding: 1px 7px;
     margin-right: 6px;
     vertical-align: 1px;
 }
 
 .announce-feature-sub {
-    font-size: 0.76rem;
+    font-size: var(--text-xs);
     line-height: 1.5;
     color: var(--text-secondary);
     max-width: none;
@@ -469,7 +508,7 @@ p.strap::first-line {
 }
 
 .announce-all {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
     font-weight: 700;
     margin: 0;
     padding: 4px 0 0 0;
@@ -520,6 +559,27 @@ p.strap::first-line {
     inset: 0;
 }
 
+/* Leaflet's own chrome, for the mini map here and the full map on
+   usermap.shtml. Its stylesheet sets Helvetica and a white attribution
+   box with fixed dark text, which on the dark page was a white slab with
+   a 3.3:1 link in it. The #main-content prefix is there to outrank
+   leaflet.css, which loads after this file. */
+#main-content .leaflet-container {
+    font-family: var(--font-sans);
+}
+
+#main-content .leaflet-container .leaflet-control-attribution {
+    background: rgba(255, 255, 255, 0.8);
+    background: color-mix(in srgb, var(--page) 82%, transparent);
+    color: var(--text-secondary);
+    font-size: var(--text-2xs);
+    line-height: 1.5;
+}
+
+#main-content .leaflet-container .leaflet-control-attribution a {
+    color: var(--link);
+}
+
 #gprmax-usermap-veil {
     position: absolute;
     inset: 0;
@@ -554,21 +614,21 @@ p.strap::first-line {
 }
 
 #gprmax-usermap .gm-text {
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     line-height: 1.3;
 }
 
 #gprmax-usermap .gm-text b {
     color: var(--heading);
     font-variant-numeric: tabular-nums;
-    font-size: 0.85rem;
+    font-size: var(--text-md);
 }
 
 #gprmax-usermap .gm-cta {
     flex: none;
     background: var(--accent);
     color: var(--accent-text);
-    font-size: 0.66rem;
+    font-size: var(--text-2xs);
     font-weight: 600;
     padding: 3px 9px;
     border-radius: var(--radius-pill);
@@ -577,25 +637,32 @@ p.strap::first-line {
 
 /* Main publications chart: flow-root makes it a BFC so it sits beside the
    floated sidebar panel and expands to full width once the float clears,
-   rather than running underneath it. */
+   rather than running underneath it.
+
+   The height is fixed and the chart fills it (maintainAspectRatio: false
+   in js/gprMaxBib.js). Left to its 2:1 aspect ratio the canvas was 183px
+   tall on a phone, and the title, reference markers and a three-row
+   legend used all of it: the plot area measured 8px at 390px wide and
+   nothing at 360px. position: relative is what Chart.js sizes against. */
 .chart-main {
     display: flow-root;
+    position: relative;
     width: auto;
-    max-width: 1100px;
+    height: 420px;
     margin: 16px 0 8px 0;
 }
 
-/* Small chart pair on the publications page */
+/* Small chart pair on the publications page. No max-width: it shares its
+   right edge with the table below it. */
 .chart-row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
     margin: 8px 0 26px 0;
-    max-width: 1100px;
 }
 
 .chart-note {
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--text-secondary);
     max-width: none;
     padding: 6px 0 0 0;
@@ -645,7 +712,7 @@ p.strap::first-line {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
     line-height: 1.3;
     color: var(--text-secondary);
 }
@@ -734,14 +801,29 @@ p {
     padding: 0 0 14px 0;
 }
 
-/* Measure. The main column is 840px beside the sidebar and 1180px once
-   the sidebar stacks -- 95 to 130 characters a line, well past what reads
-   comfortably. Cap running text at ~78 characters; the sidebar, footer
-   and showcase set their own widths and opt out with max-width: none. */
+/* Measure. The main column is 806px beside the sidebar and 1188px once
+   the sidebar stacks -- 110 to 165 characters a line, well past what
+   reads comfortably. Cap running text at --measure (about 75-80
+   characters); the sidebar, footer and showcase set their own widths and
+   opt out with max-width: none. */
 #main-content p,
 #main-content li,
 #main-content dd {
-    max-width: 78ch;
+    max-width: var(--measure);
+}
+
+/* A page whose figures float (About, the news archive) wraps its content
+   in this. Without it a figure placed after the sidebar has ended floats
+   to the far edge of the 1188px shell, 300px clear of the text it
+   belongs to; inside the column it stays beside its own paragraph.
+
+   flow-root makes the column its own formatting context, so a
+   clear: right between two news items clears that item's figure and not
+   the sidebar floating beside the column -- which would push the next
+   heading down to the sidebar's foot. */
+.main-col {
+    display: flow-root;
+    max-width: calc(var(--shell) - 32px - var(--sidebar) - var(--sidebar-gap));
 }
 
 h1 {
@@ -776,7 +858,7 @@ h1 + #floating-panel + h2 {
 h3 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: var(--text-lg);
     color: var(--heading-body);
     margin: 0;
     padding: 14px 0 4px 0;
@@ -791,7 +873,7 @@ code,
 kbd,
 pre {
     font-family: var(--font-mono);
-    font-size: 0.9em;
+    font-size: 0.875em;
 }
 
 code {
@@ -816,10 +898,15 @@ pre code {
     padding: 0;
 }
 
+/* The date beside a news heading. inline-block and nowrap so it moves to
+   the next line whole: as plain inline text it broke at its hyphens
+   ("15-Sep-" / "2026") on a phone. */
 .subtitle {
+    display: inline-block;
+    white-space: nowrap;
     color: var(--text-secondary);
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     padding-left: 10px;
 }
 
@@ -889,21 +976,74 @@ figure img {
 figcaption {
     display: table-caption;
     caption-side: bottom;
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
     color: var(--text-secondary);
     text-align: center;
     padding-top: 6px;
 }
 
-figure.circular {
-    width: 150px;
-    height: 180px;
-    text-align: center;
-    margin: 10px 15px 15px 15px;
+/* Floated figures are capped so the text beside them keeps a usable
+   line: a 550px photograph in the 806px column left about 230px. Only
+   where figures actually float -- stacked (<= 1100px) they are centred
+   blocks and can use the width. */
+@media (min-width: 1101px) {
+    figure.left img,
+    figure.right img,
+    figure.left iframe,
+    figure.right iframe {
+        max-width: 360px;
+    }
 }
 
-figure.circular img {
+/* Repeated organisation marks in the news archive (the Summer of Code
+   logo heads three items): a mark, not an illustration. */
+figure.figure-mark img {
+    width: 120px;
+}
+
+/* The three authors on the contacts page: portrait, name, affiliation.
+   A grid rather than floats, so a long affiliation wraps inside its own
+   column instead of running down the page as a seven-line caption. */
+.people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 24px;
+    max-width: var(--measure);
+    margin: 6px 0 20px 0;
+}
+
+.person {
+    display: block;
+    margin: 0;
+    text-align: center;
+}
+
+.person img {
+    display: block;
+    width: 112px;
+    margin: 0 auto 8px auto;
     border-radius: 50%;
+}
+
+.person figcaption {
+    display: block;
+    padding: 0;
+    line-height: 1.4;
+    text-align: inherit;
+}
+
+.person-name {
+    display: block;
+    font-size: var(--text-md);
+    font-weight: 600;
+    padding: 2px 0;
+}
+
+.person-where {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    padding-top: 2px;
 }
 
 /* --------------------------------------------------------------------------
@@ -951,7 +1091,7 @@ body#publications #main-content ol li {
     align-items: center;
     gap: 6px;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     color: var(--text-secondary);
     background: none;
     border: 1px solid var(--border);
@@ -1017,7 +1157,7 @@ body#publications #main-content ol li {
 
 #footer p {
     color: var(--text-secondary);
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
     line-height: 1.6;
     max-width: none;
     padding: 0 0 8px 0;
@@ -1054,15 +1194,20 @@ iframe.video {
     #floating-panel {
         float: none;
         width: 100%;
-        margin: 14px 0;
+        margin: 4px 0 18px 0;
     }
 
     /* On a phone the hint is competing with the heading for a narrow row,
-       so it drops to the showcase byline's size -- already the smallest
-       text on the site, and legible there. Desktop keeps 0.78rem, where
-       there is room for it. */
+       so it drops a step, to the showcase byline's size. Desktop keeps
+       --text-sm, where there is room for it. */
     .panel-hint {
-        font-size: 0.72rem;
+        font-size: var(--text-xs);
+    }
+
+    /* Stacked, the column is the measure: figures centre over the text
+       rather than over the full width of the shell. */
+    .main-col {
+        max-width: var(--measure);
     }
 
     /* A collapsed panel is showing nothing but its own heading, so the
@@ -1080,16 +1225,30 @@ iframe.video {
     }
 
     /* Once the sidebar stops floating it lands between the h1 and the
-       content the h1 introduces, so the heading was stranded above three
-       unrelated panels. Ordering is visual only -- the DOM keeps the h1
-       first, which is what screen readers and the outline follow.
+       content the h1 introduces. It used to be lifted above the h1
+       instead, which put the page title 405px down a phone screen, below
+       three panels that say nothing about the page. Now the title comes
+       first and takes its lede with it; the panels follow as a compact
+       strip (see the 820px block), then the content. On a page with no
+       lede the panels sit directly under the title.
+
+       Ordering is visual only -- the DOM keeps h1, sidebar, content. The
+       one cost is tab order on Home and About, where the sidebar's links
+       are reached before the lede's.
 
        The flex column costs some margin collapsing between children,
-       measured at about 45px over a whole page, which is a fair trade for
-       a heading that sits with its own content. */
+       measured at about 45px over a whole page. */
     #main-content {
         display: flex;
         flex-direction: column;
+    }
+
+    #main-content > h1 {
+        order: -3;
+    }
+
+    #main-content > .page-lede {
+        order: -2;
     }
 
     #floating-panel {
@@ -1107,7 +1266,67 @@ iframe.video {
     }
 }
 
+/* Between the phone layout and the floated sidebar, three full-width
+   stacked panels were mostly empty space. Two columns instead: Get gprMax
+   on the left, the two collapsed panels beside it. */
+@media (min-width: 821px) and (max-width: 1100px) {
+    #floating-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        /* The second row takes the slack, so the two collapsed bars sit
+           together at the top instead of being spread down the height
+           of the panel beside them. */
+        grid-template-rows: auto 1fr;
+        gap: 8px 16px;
+        align-items: start;
+    }
+
+    #floating-panel .stats-container,
+    #floating-panel .stats-container:has(details:not([open])) {
+        margin-bottom: 0;
+    }
+
+    #floating-panel .stats-container:first-child {
+        grid-row: 1 / span 2;
+    }
+}
+
+/* Touch targets in the Get gprMax panel. The three text links were 21px
+   tall; 44px is the usual minimum for a thumb. */
+@media (max-width: 820px), (pointer: coarse) {
+    .get-actions {
+        gap: 0 4px;
+    }
+
+    .get-actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .get-actions a:not(.btn-sm) {
+        padding: 0 9px;
+    }
+
+    .get-actions .btn-sm {
+        padding: 0 18px;
+        margin-right: 6px;
+    }
+}
+
 @media (max-width: 820px) {
+    /* The panel's own description repeats what the page title and lede
+       above it have just said; on a phone the panel is the action row. */
+    .get-lede {
+        display: none;
+    }
+
+    /* The date drops under a news heading rather than trailing it. */
+    .subtitle {
+        display: block;
+        padding: 3px 0 0 0;
+    }
+
     /* A compact bar that stays with you, rather than 149px of masthead --
        18% of a phone screen -- that scrolls away and takes the navigation
        with it. The strapline is the casualty: there is no room for it
@@ -1232,33 +1451,27 @@ iframe.video {
         font-size: 1.2rem;
     }
 
-    /* Unfloated, the three portraits became three stacked blocks -- and
-       once #main-content became a flex column for the sidebar reorder,
-       they were flex items too, so inline-block could not bring them back
-       onto a line. Hence the wrapper: it is the flex row, they are its
-       items. Side by side they cost a third of the height and read as a
-       group rather than a list. */
+}
+
+/* Three portraits side by side leave each caption about 100px on a phone.
+   One person per row instead: portrait left, name and affiliation right. */
+@media (max-width: 560px) {
     .people {
-        display: flex;
-        gap: 3.5%;
-        align-items: flex-start;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
     }
 
-    .people figure.circular {
-        flex: 1 1 0;
-        width: auto;
-        height: auto;
-        margin: 10px 0 14px 0;
+    .person {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 14px;
+        align-items: center;
+        text-align: left;
     }
 
-    .people figure.circular img {
-        width: 100%;
-        height: auto;
-    }
-
-    .people figure.circular figcaption {
-        font-size: 0.72rem;
-        line-height: 1.3;
+    .person img {
+        width: 64px;
+        margin: 0;
     }
 }
 
@@ -1312,7 +1525,7 @@ iframe.video {
     background: var(--accent);
     color: var(--accent-text);
     font-weight: 700;
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     letter-spacing: 0.03em;
     text-transform: uppercase;
     padding: 3px 9px;
@@ -1321,19 +1534,26 @@ iframe.video {
     vertical-align: 1px;
 }
 
-/* Smaller cousin of .hero-tag for marking v4-new items in feature lists */
+/* Smaller cousin of .hero-tag for marking v4-new items in feature lists.
+   Tinted rather than solid: most of the About list carries one, and a
+   column of solid accent pills outweighed the text they annotate.
+
+   Inline, not inline-block, and joined to the word before it with a
+   no-break space in the markup: an inline-block is a break opportunity
+   whatever precedes it, which is how the pills came to sit alone on a
+   line of their own. */
 .tag-new {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--accent-text);
+    background: #f6e4ef;
+    background: color-mix(in srgb, var(--accent) 13%, var(--page));
+    color: var(--accent);
     font-weight: 700;
-    font-size: 0.62rem;
+    font-size: var(--text-2xs);
     letter-spacing: 0.03em;
     text-transform: uppercase;
-    padding: 2px 8px;
+    white-space: nowrap;
+    padding: 1px 7px;
     border-radius: var(--radius-pill);
-    margin-left: 6px;
-    vertical-align: 1px;
+    margin-left: 2px;
 }
 
 /* Release note callout, used by the v4 news item */
@@ -1344,6 +1564,9 @@ iframe.video {
     border-left: 3px solid var(--accent);
     border-radius: 0;
     background: var(--surface);
+    /* the box ends where its text does: the measure plus its own padding
+       and rule */
+    max-width: calc(var(--measure) + 39px);
     margin: 0 0 16px 0;
     padding: 14px 18px;
 }
@@ -1397,10 +1620,13 @@ iframe.video {
     outline-offset: -2px;
 }
 
+/* Shown whole, at the files' own 400x236. A fixed 118px strip cropped
+   45% of each image on a phone and cut the plots through their axes. */
 .showcase-thumb {
     display: block;
     width: 100%;
-    height: 118px;
+    height: auto;
+    aspect-ratio: 400 / 236;
     object-fit: cover;
     background: var(--surface);
 }
@@ -1429,7 +1655,7 @@ iframe.video {
 
 .showcase-tag {
     display: inline-block;
-    font-size: 0.68rem;
+    font-size: var(--text-2xs);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     padding: 2px 8px;
@@ -1445,7 +1671,7 @@ iframe.video {
 }
 
 .showcase-meta {
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     color: var(--text-secondary);
     max-width: none;
     margin: 0;
@@ -1455,7 +1681,7 @@ iframe.video {
 .showcase-card-title {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: var(--text-md);
     line-height: 1.35;
     color: var(--heading-body);
     margin: 0;
@@ -1467,7 +1693,7 @@ iframe.video {
     /* grouped with the title below it; the larger gap sits above, after
        the category pill */
     display: block;
-    font-size: 0.72rem;
+    font-size: var(--text-xs);
     color: var(--text-secondary);
     line-height: 1.4;
     padding: 3px 0 0 0;
@@ -1475,7 +1701,7 @@ iframe.video {
 
 .showcase-card-sum {
     display: block;
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
     line-height: 1.45;
     color: var(--text-secondary);
     padding-top: 5px;
@@ -1525,14 +1751,14 @@ iframe.video {
     display: block;
     caption-side: unset;
     text-align: left;
-    font-size: 0.74rem;
+    font-size: var(--text-xs);
     line-height: 1.45;
     color: var(--text-secondary);
     padding-top: 8px;
 }
 
 .showcase-cite {
-    font-size: 0.78rem;
+    font-size: var(--text-sm);
     line-height: 1.5;
     color: var(--text-secondary);
     border-top: 1px solid var(--border);
@@ -1733,7 +1959,7 @@ html[data-theme='light'] .only-dark {
 
 #main-content .credits-where {
     font-weight: 400;
-    font-size: 0.86rem;
+    font-size: var(--text-md);
     color: var(--text-secondary);
 }
 

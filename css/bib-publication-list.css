@@ -4,8 +4,22 @@
    token block in main.css.
    ========================================================================== */
 
-/* DataTables 2 chrome: the search box and the "Showing x to y" line. */
-.dt-container input {
+/* DataTables 2 chrome: the page-length select, the search box, the
+   "Showing x to y" line and the pager. The library's own colours are fixed
+   greys with a dark variant keyed to a html.dark class the site does not
+   use, so in dark mode the disabled pager buttons were black on navy
+   (1.1:1) and the hover state a black gradient. Everything here reads the
+   site tokens instead and so follows either theme. */
+div.dt-container .dt-length,
+div.dt-container .dt-search,
+div.dt-container .dt-info,
+div.dt-container .dt-paging {
+    font-size: var(--text-md);
+    color: var(--text-secondary);
+}
+
+div.dt-container .dt-input,
+div.dt-container .dt-search input {
     background-color: var(--page);
     color: var(--text);
     border: 1px solid var(--border-strong);
@@ -13,11 +27,33 @@
     padding: 4px 8px;
 }
 
-.dt-container .dt-info,
-.dt-container .dt-length,
-.dt-container .dt-search {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+div.dt-container .dt-paging .dt-paging-button {
+    color: var(--text-secondary) !important;
+    border-radius: var(--radius-sm);
+}
+
+div.dt-container .dt-paging .dt-paging-button:hover,
+div.dt-container .dt-paging .dt-paging-button:active {
+    color: var(--heading) !important;
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+div.dt-container .dt-paging .dt-paging-button.current,
+div.dt-container .dt-paging .dt-paging-button.current:hover {
+    color: var(--heading) !important;
+    background: var(--surface);
+    border-color: var(--border-strong);
+}
+
+div.dt-container .dt-paging .dt-paging-button.disabled,
+div.dt-container .dt-paging .dt-paging-button.disabled:hover,
+div.dt-container .dt-paging .dt-paging-button.disabled:active {
+    color: var(--text-secondary) !important;
+    background: transparent;
+    border-color: transparent;
+    opacity: 0.55;
 }
 
 table.display thead th {
@@ -34,8 +70,11 @@ table.display td {
 }
 
 /* Chart.js sizes the small charts to their container; gprMaxBib.js sets
-   the height from the row count. */
-.chart-half {
+   that container's height from the row count. The container is the
+   .chart-box, not the .chart-half: with the note inside the sized box it
+   hung out of the bottom, and on a narrow phone, where it wraps to two
+   lines, ran into the title of the chart below. */
+.chart-box {
     position: relative;
 }
 
@@ -56,4 +95,81 @@ html[data-theme='dark'] {
     --dt-row-stripe: 255, 255, 255;
     --dt-column-ordering: 255, 255, 255;
     --dt-html-background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   PHONES: one reference per block, not a three-column table.
+   At 390px the details column was 189px wide, so a reference averaged
+   306px tall and a page of 25 ran to 7,700px; at 320px the table overflowed
+   the screen. Each row becomes a block: year and type on a small meta
+   line, the reference full width beneath. The header row stays, as two
+   sort buttons.
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    #pubTable,
+    #pubTable > thead,
+    #pubTable > tbody,
+    #pubTable > tbody > tr {
+        display: block;
+    }
+
+    #pubTable > colgroup {
+        display: none;
+    }
+
+    #pubTable > thead > tr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-strong);
+    }
+
+    #pubTable > thead > tr::before {
+        content: "Sort by";
+        font-size: var(--text-xs);
+        color: var(--text-secondary);
+    }
+
+    #pubTable > thead > tr > th {
+        display: block;
+        width: auto !important;
+        font-size: var(--text-sm);
+        border: 0;
+        border-radius: var(--radius-pill);
+    }
+
+    /* "Publication Details" is not sortable: as a button it does nothing. */
+    #pubTable > thead > tr > th:last-child {
+        display: none;
+    }
+
+    #pubTable > tbody > tr {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* The library draws stripes, hover and the sorted column as inset
+       shadows on each cell; on inline cells those become ragged patches. */
+    #pubTable > tbody > tr > td {
+        display: inline;
+        padding: 0;
+        border: 0;
+        box-shadow: none !important;
+        font-size: var(--text-xs);
+        color: var(--text-secondary);
+    }
+
+    #pubTable > tbody > tr > td:first-child:not(:last-child)::after {
+        content: "\00b7";
+        margin: 0 5px;
+    }
+
+    #pubTable > tbody > tr > td:last-child {
+        display: block;
+        padding-top: 3px;
+        font-size: var(--text-md);
+        line-height: 1.45;
+        color: var(--text);
+    }
 }

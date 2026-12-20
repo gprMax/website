@@ -1,0 +1,27 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Hand-written because jekyll-sitemap only lists .html pages and this
+  site's pages are .shtml: its sitemap held the home page and nothing
+  else. The plugin stands down when the source has a sitemap.xml of its
+  own, so there is nothing to remove from the Gemfile.
+
+  Listed: every .html or .shtml page that uses the default layout and has
+  not opted out with `sitemap: false` (the 404 page). Redirect stubs have
+  no layout and are skipped; so is jekyll-redirect-from's redirects.json,
+  which the layout default in _config.yml would otherwise let through.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign listed = site.pages | where: "layout", "default" | sort: "url" %}
+{%- for p in listed %}
+{%- assign ext = p.name | split: "." | last %}
+{%- if p.sitemap == false or p.redirect_to %}{% continue %}{% endif %}
+{%- if ext != "html" and ext != "shtml" %}{% continue %}{% endif %}
+  <url>
+    <loc>{{ p.url | replace: '/index.html', '/' | absolute_url | xml_escape }}</loc>
+  </url>
+{%- endfor %}
+</urlset>

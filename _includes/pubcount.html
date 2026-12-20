@@ -1,0 +1,15 @@
+{%- comment -%}
+  The size of the publications list as it is quoted in prose: rounded down
+  to the hundred, with a thousands separator, so 1753 reads "1,700" after
+  the words "more than". The count is stamped into _data/bib.yml by the
+  deploy workflow, from scopus.bib.
+
+  Everything is whitespace-trimmed so the include can sit mid-sentence, or
+  inside an attribute (the layout uses it for the meta description).
+{%- endcomment -%}
+{%- assign pubs_floor = site.data.bib.count | default: 0 | divided_by: 100 | times: 100 -%}
+{%- if pubs_floor >= 1000 -%}
+{{- pubs_floor | divided_by: 1000 }},{{ pubs_floor | modulo: 1000 | prepend: '000' | slice: -3, 3 -}}
+{%- else -%}
+{{- pubs_floor -}}
+{%- endif -%}

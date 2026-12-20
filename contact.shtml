@@ -36,24 +36,26 @@ body_id: contact
 				landmine toolboxes.</p>
 
 			<div class="people">
-			<figure class="left circular"><img src="{{ '/images/profiles/Giannopoulos.png' | relative_url }}" alt="" width="150"
-					height="150" />
-				<figcaption><a href="https://www.research.ed.ac.uk/en/persons/antonis-giannopoulos">Prof Antonis
-						Giannopoulos<br />University of Edinburgh, UK</a></figcaption>
-			</figure>
-			<figure class="left circular"><img src="{{ '/images/profiles/Warren.png' | relative_url }}" alt="" width="150"
-					height="150" />
-				<figcaption><a href="https://www.northumbria.ac.uk/about-us/our-staff/w/craig-warren/">Dr Craig
-						Warren<br />Northumbria University, UK</a></figcaption>
-			</figure>
-			<figure class="left circular"><img src="{{ '/images/profiles/Giannakis.png' | relative_url }}" alt="" width="150"
-					height="150" />
-				<figcaption><a href="https://www.linkedin.com/in/dr-iraklis-giannakis">Dr Iraklis
-						Giannakis<br />State Key Laboratory of Lunar and Planetary Sciences, Macau University of Science and Technology, China</a></figcaption>
-			</figure>
+				<figure class="person"><img src="{{ '/images/profiles/Giannopoulos.webp' | relative_url }}" alt="" width="150"
+						height="150" />
+					<figcaption><a class="person-name"
+							href="https://www.research.ed.ac.uk/en/persons/antonis-giannopoulos">Prof Antonis Giannopoulos</a>
+						<span class="person-where">University of Edinburgh, UK</span></figcaption>
+				</figure>
+				<figure class="person"><img src="{{ '/images/profiles/Warren.webp' | relative_url }}" alt="" width="150"
+						height="150" />
+					<figcaption><a class="person-name"
+							href="https://www.northumbria.ac.uk/about-us/our-staff/w/craig-warren/">Dr Craig Warren</a>
+						<span class="person-where">Northumbria University, UK</span></figcaption>
+				</figure>
+				<figure class="person"><img src="{{ '/images/profiles/Giannakis.webp' | relative_url }}" alt="" width="150"
+						height="150" />
+					<figcaption><a class="person-name" href="https://www.linkedin.com/in/dr-iraklis-giannakis">Dr Iraklis
+							Giannakis</a>
+						<span class="person-where">State Key Laboratory of Lunar and Planetary Sciences, Macau
+							University of Science and Technology, China</span></figcaption>
+				</figure>
 			</div>
-
-			<div class="clear-left">&nbsp;</div>
 
 			<p class="credits-intro">Version 4 was shaped by two further principal authors and a core
 				contributor:</p>
@@ -91,7 +93,7 @@ body_id: contact
 					<li>Warren, C. (2009). <a href="http://hdl.handle.net/1842/4074">Numerical modelling of high-frequency
 							ground-penetrating radar antennas</a>. The University of Edinburgh.</li>
 					<li>Diamanti, N. (2008). <a href="http://hdl.handle.net/1842/3491">An efficient ground penetrating radar
-							finite-difference time-domain subgridding scheme and its application to the non-descructive
+							finite-difference time-domain subgridding scheme and its application to the non-destructive
 							testing of masonry arch bridges</a>. The University of Edinburgh.</li>
 					<li>Giannopoulos, A. (1997). <a href="http://etheses.whiterose.ac.uk/id/eprint/2443">The investigation
 							of transmission-line matrix and finite-difference time-domain methods for the forward problem of

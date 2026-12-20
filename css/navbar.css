@@ -6,7 +6,7 @@
    Desktop is a flat row of links sitting on the rule that tops
    #main-content; the current page carries an accent underline, keyed off
    the body id (body#news lights li#news-nav, and so on). External links
-   wear a small arrow so the four site pages read as a group.
+   wear a small arrow so the five site pages read as a group.
 
    Below 820px -- the same point at which main.css collapses the header to
    its compact sticky bar -- the tab row is replaced by the CSS-only menu: a hidden checkbox (#menu-toggler) toggled by the hamburger
@@ -123,12 +123,12 @@ nav li.nav-ext-first {
     padding: 0;
 }
 
-/* Between the sidebar breakpoint and the phone one, seven tabs plus the
+/* Between the sidebar breakpoint and the phone one, eight tabs plus the
    toggle no longer fit at full size, so the row tightens rather than
    wrapping the toggle onto its own line. */
 @media only screen and (max-width: 1000px) {
     nav li a {
-        font-size: 0.92rem;
+        font-size: var(--text-md);
         padding: 11px 10px 9px 10px;
     }
 }
@@ -143,14 +143,18 @@ nav li.nav-ext-first {
            the control's edge lines up with their text. */
         padding: 1.25rem 0 0 0.75rem;
         text-align: left;
+        /* the last row: nothing follows it for a divider to separate */
+        border-bottom: none;
     }
 }
 
-/* Active tab: keyed off the body id. Only the four pages served here have
-   one -- Download, Docs and Discussions are external links and are never
-   the current page. */
-body#news li#news-nav a,
+/* Active tab: keyed off the body id. Only the five pages with a tab have
+   one that matches -- Download, Docs and Discussions are external links
+   and are never the current page, and the community map and the 404 page
+   have ids of their own so that no tab lights up for them. */
+body#home li#home-nav a,
 body#about li#about-nav a,
+body#news li#news-nav a,
 body#publications li#publications-nav a,
 body#contact li#contact-nav a {
     color: var(--heading);
@@ -221,27 +225,36 @@ body#contact li#contact-nav a {
         border-left: 4px solid transparent;
     }
 
-    nav li a,
-    nav li:first-child a {
+    nav li a {
         font-size: 1.2rem;
         font-weight: 700;
-        color: var(--heading);
         text-align: left;
         padding: 0.9rem 0.75rem;
         border-radius: 0;
         background: none;
     }
 
+    /* The colour needs :link/:visited to match the desktop rule above.
+       Set on a bare `nav li a` it lost to that rule for every row except
+       the first, so Home alone showed in the heading colour and looked
+       like the current page wherever you were. */
+    nav li a:link,
+    nav li a:visited {
+        color: var(--heading);
+    }
+
     /* Active page in the menu list: the left accent bar, not the underline */
-    body#news li#news-nav,
+    body#home li#home-nav,
     body#about li#about-nav,
+    body#news li#news-nav,
     body#publications li#publications-nav,
     body#contact li#contact-nav {
         border-left-color: var(--accent);
     }
 
-    body#news li#news-nav a,
+    body#home li#home-nav a,
     body#about li#about-nav a,
+    body#news li#news-nav a,
     body#publications li#publications-nav a,
     body#contact li#contact-nav a {
         background: none;
@@ -343,6 +356,7 @@ body#contact li#contact-nav a {
     .menu-toggler:checked ~ nav li:nth-child(6) { transition-delay: 0.30s; }
     .menu-toggler:checked ~ nav li:nth-child(7) { transition-delay: 0.34s; }
     .menu-toggler:checked ~ nav li:nth-child(8) { transition-delay: 0.38s; }
+    .menu-toggler:checked ~ nav li:nth-child(9) { transition-delay: 0.42s; }
 
     /* Reduced motion is handled once, in main.css: its global
        transition: none !important covers the panel, the items and the

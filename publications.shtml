@@ -1,6 +1,6 @@
 ---
 title: "gprMax: Publications"
-description: "How to cite gprMax, the references for its specific features, and more than 1,600 publications from the research community that uses it."
+description: "How to cite gprMax, the references for its specific features, and more than [pubcount] publications from the research community that uses it."
 body_id: publications
 bib: true
 ---
@@ -51,11 +51,11 @@ bib: true
 
 	<div class="chart-row">
 	    <div class="chart-half">
-	        <canvas id="subjectChart"></canvas>
+	        <div class="chart-box"><canvas id="subjectChart"></canvas></div>
 	        <p class="chart-note">Subjects are approximate, inferred from paper titles and journals.</p>
 	    </div>
 	    <div class="chart-half">
-	        <canvas id="journalChart"></canvas>
+	        <div class="chart-box"><canvas id="journalChart"></canvas></div>
 	    </div>
 	</div>
 

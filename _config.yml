@@ -66,7 +66,9 @@ exclude:
 # front matter (usermap.shtml turns on `markercluster`; the redirect stub
 # sets `layout: null`).
 #   gtm            Google Tag Manager snippet
-#   leaflet        Leaflet CSS/JS -- needed wherever the sidebar's map is
+#   leaflet        Leaflet CSS/JS in <head>. Off by default: only the map
+#                  page needs it there. The sidebar's mini map loads
+#                  Leaflet on demand from js/usage-map.js.
 #   markercluster  MarkerCluster + css/usermap.css + js/usermap.js
 #   bib            DataTables, Chart.js and js/gprMaxBib.js
 defaults:
@@ -75,4 +77,3 @@ defaults:
     values:
       layout: "default"
       gtm: true
-      leaflet: true

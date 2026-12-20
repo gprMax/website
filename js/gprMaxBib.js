@@ -66,9 +66,11 @@ $(document).ready(function() {
     };
 
     const bibtexify = function(bibSrc, tableId) {
-        const cacheBustUrl = bibSrc + '?t=' + new Date().getTime();
-
-        $.get(cacheBustUrl, function(bibtexData) {
+        // Fetched by its plain URL so the browser can cache it. A ?t=<now>
+        // suffix used to make every visit a fresh 205 KB download; GitHub
+        // Pages revalidates after ten minutes, which is fresh enough for a
+        // list that changes a few times a year.
+        $.get(bibSrc, function(bibtexData) {
             try {
                 const entries = _parseBibtex(bibtexData);
                 if (!entries || entries.length === 0) throw new Error("Parser returned no entries.");
@@ -262,7 +264,11 @@ $(document).ready(function() {
                         plugins: [citedRefMarkers],
                         options: {
                             responsive: true,
-                            maintainAspectRatio: true,
+                            // The chart fills .chart-main, whose height is
+                            // set in main.css. At its natural 2:1 the canvas
+                            // was 183px tall on a phone and the title,
+                            // markers and legend left the bars no room.
+                            maintainAspectRatio: false,
                             plugins: {
                                 // The extra bottom padding is the band the
                                 // marker labels sit in: one line of text, or

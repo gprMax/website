@@ -17,13 +17,23 @@
 	{% include head.html %}
 	<title>{{ page.title }}</title>
 	<link rel="canonical" href="{{ page.url | replace: '/index.html', '/' | absolute_url }}" />
-	<meta name="description" content="{{ page.description | default: site.description }}" />
+	{%- comment -%}
+	A description may quote the size of the publications list as
+	[pubcount]; front matter is not rendered as Liquid, so the token is
+	filled in here from the count the deploy workflow stamps. (Square
+	brackets because Liquid ends an output tag at the first closing
+	brace, even inside a string.)
+	{%- endcomment %}
+	{%- capture pubcount %}{% include pubcount.html %}{% endcapture %}
+	<meta name="description" content="{{ page.description | default: site.description | replace: '[pubcount]', pubcount }}" />
 	<meta name="keywords" content="{{ site.keywords }}" />
 
 	{%- comment -%}
 	Stylesheets first, then scripts. Every script is deferred: they run in
 	document order once the page is parsed, so a script may rely on any
-	that precedes it here (usage-map.js and usermap.js need Leaflet).
+	that precedes it here (usermap.js needs Leaflet and MarkerCluster).
+	Only the map page sets `leaflet`: the sidebar's mini map loads
+	Leaflet itself, when it scrolls into view (js/usage-map.js).
 	Leaflet and MarkerCluster are self-hosted under lib/ -- pins are
 	circleMarkers and divIcons, so none of Leaflet's marker images are
 	needed.

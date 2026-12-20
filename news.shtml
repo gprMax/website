@@ -9,6 +9,14 @@ body_id: news
 
 {% include sidebar.html %}
 
+			{%- comment -%}
+			  .main-col keeps the floated figures in the main column for
+			  the 13,000px of archive below the sidebar (css/main.css,
+			  section 6). Figures float right, so every item's text starts
+			  on the same left edge.
+			{%- endcomment %}
+			<div class="main-col">
+
 			<nav class="year-index" aria-label="Jump to year">
 				<span class="year-index-label">Jump to</span>
 				<a href="#v4-release">2026</a>
@@ -47,17 +55,18 @@ body_id: news
 				<a href="{{ site.discussions_url }}">GitHub Discussions</a>.</p>
 
 			<h2 id="gpr2026">GPR2026 conference<span class="subtitle">12-Feb-2026</span></h2>
-			<figure class="left" style="margin: -15px 0 -15px -5px;">
-				<img class="only-light" src="{{ '/images/GPR2026-logo.png' | relative_url }}" alt="GPR2026 logo" width="500" height="178" />
-				<img class="only-dark" src="{{ '/images/GPR2026-logo-dark.png' | relative_url }}" alt="" aria-hidden="true" width="500" height="178" />
+			{%- comment %} The logo files carry their own white space above and below. {% endcomment %}
+			<figure class="right" style="margin-top: -14px; margin-bottom: -6px;">
+				<img class="only-light" loading="lazy" src="{{ '/images/GPR2026-logo.png' | relative_url }}" alt="GPR2026 logo" width="500" height="178" />
+				<img class="only-dark" loading="lazy" src="{{ '/images/GPR2026-logo-dark.png' | relative_url }}" alt="" aria-hidden="true" width="500" height="178" />
 			</figure>
-			<p><br />The <a href="https://www.gpr2026.org">21st International Conference on Ground Penetrating Radar (GPR2026)</a> was hosted by Northumbria University in Newcastle upon Tyne, United Kingdom from 23-26 June 2026.
+			<p>The <a href="https://www.gpr2026.org">21st International Conference on Ground Penetrating Radar (GPR2026)</a> was hosted by Northumbria University in Newcastle upon Tyne, United Kingdom from 23-26 June 2026.
 
 				The 4-day event explored advancements in ground-penetrating radar (GPR) techniques and applications. A wide range of high-quality scientific and technical information was presented, relevant for scientists, engineers, and end-users of GPR technologies from academia and industry.</p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="iwagpr2025">IWAGPR2025 conference<span class="subtitle">17-Apr-2025</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/IWAGPR2025_logo.png' | relative_url }}" alt="IWAGPR2025 logo" width="490"
+			<figure class="right"><img loading="lazy" src="{{ '/images/IWAGPR2025_logo.webp' | relative_url }}" alt="IWAGPR2025 logo" width="490"
 					height="152" /></figure>
 			<p>The <a href="https://iwagpr2025.gr/">13th International Workshop on Advanced
 					Ground Penetrating Radar (IWAGPR2025)</a> took place between 2-4 July 2025, hosted by Aristotle University of Thessaloniki, Thessaloniki, Greece. 
@@ -65,14 +74,14 @@ body_id: news
 			<p>We gave a pre-conference workshop on gprMax on the 1st July 2025, with sessions on the underpinning theory and
 				finite-difference time-domain (FDTD) method, as well as hands-on demonstration and examples using
 				gprMax.</p>
-			<div class="clear-left"></div>			
+			<div class="clear-right"></div>			
 			
 			<h2 id="gsoc2025">Google Summer of Code 2025<span class="subtitle">02-Mar-2025</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/GSoC-Vertical.png' | relative_url }}" alt="GSoC logo" width="200"
-					height="200" /></figure>
-			<p>We are once again delighted that gprMax has been selected to partipate in the <a
+			<figure class="right"><img loading="lazy" src="{{ '/images/GSoC-Vertical.webp' | relative_url }}" alt="GSoC logo" width="120"
+					height="120" /></figure>
+			<p>We are once again delighted that gprMax has been selected to participate in the <a
 					href="https://summerofcode.withgoogle.com/">Google Summer of Code (GSoC) programme</a> for 2025,
-				having successfully particated in 2019, 2021, 2023, and 2024. We are 1 of 54 orgs worldwide in the
+				having successfully participated in 2019, 2021, 2023, and 2024. We are 1 of 54 orgs worldwide in the
 				science and
 				medicine category.</p>
 			<p>We hosted an <strong>online project briefing session via Zoom on Friday 21st March 0930-1030 GMT</strong>. In the session we talked about gprMax and the codebase, as well as gave a more detailed
@@ -94,21 +103,21 @@ body_id: news
 				particular our 2016 paper 'gprMax:
 				Open source software to simulate electromagnetic wave propagation for Ground Penetrating Radar', which
 				describes gprMax and some of its key features and applications.</p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="google-summer-of-code-2024">Google Summer of Code 2024<span class="subtitle">27-Feb-2024</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/GSoC-Vertical.png' | relative_url }}" alt="GSoC logo" width="200"
-					height="200" /></figure>
-			<p>We are delighted that gprMax has been selected to partipate in the <a
+			<figure class="right"><img loading="lazy" src="{{ '/images/GSoC-Vertical.webp' | relative_url }}" alt="GSoC logo" width="120"
+					height="120" /></figure>
+			<p>We are delighted that gprMax has been selected to participate in the <a
 					href="https://summerofcode.withgoogle.com/">Google Summer of Code (GSoC) programme</a> for 2024,
-				having successfully particated in 2019, 2021, and 2023. We are 1 of 56 orgs worldwide in the science and
+				having successfully participated in 2019, 2021, and 2023. We are 1 of 56 orgs worldwide in the science and
 				medicine category.</p>
 			<p>We hosted an online project briefing session on Friday 1st March, 0930-1030 GMT. In the session we talked
 				about gprMax and the codebase, as well as gave a more detailed description of each of the projects. We
 				think this will be helpful to applicants both in selecting a project and shaping their application. You
 				can <a href="https://youtu.be/0VhICoYJEPs?si=eT-gW0QIkgBulMkQ">watch a recording of the session on our
 					YouTube channel.</a></p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="gpr2024-conference">GPR2024 conference<span class="subtitle">24-Jan-2024</span></h2>
 			<p>The <a href="https://gpr2024.jlu.edu.cn/webinfo/viewenglish?id=346">20th International Conference on
@@ -118,14 +127,14 @@ body_id: news
 			<p>We gave a pre-conference workshop on 23 June 2024, with sessions on the underpinning theory and
 				finite-difference time-domain (FDTD) method, as well as hands-on demonstration and examples using
 				gprMax.</p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="google-summer-of-code-2023">Google Summer of Code 2023<span class="subtitle">08-Mar-2023</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/GSoC-Vertical.png' | relative_url }}" alt="GSoC logo" width="200"
-					height="200" /></figure>
-			<p>We are delighted that gprMax has been selected to partipate in the <a
+			<figure class="right"><img loading="lazy" src="{{ '/images/GSoC-Vertical.webp' | relative_url }}" alt="GSoC logo" width="120"
+					height="120" /></figure>
+			<p>We are delighted that gprMax has been selected to participate in the <a
 					href="https://summerofcode.withgoogle.com/">Google Summer of Code (GSoC) programme</a> for 2023,
-				having successfully particated in 2019 and 2021. We are 1 of 42 orgs worldwide in the science and
+				having successfully participated in 2019 and 2021. We are 1 of 42 orgs worldwide in the science and
 				medicine category.</p>
 
 			<p>We hosted an online project briefing session on Friday 17th March, 0930-1030 GMT. In the session we
@@ -133,10 +142,10 @@ body_id: news
 				projects. We think this will be helpful to applicants both in selecting a project and shaping their
 				application. You can <a href="https://youtu.be/ovd-ulBbUDI">watch a recording of the session on our
 					YouTube channel.</a></p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="iwagpr2021-prizes">gprMax prize winners at IWAGPR2021<span class="subtitle">21-Feb-2022</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/IWAGPR2021.jpg' | relative_url }}" alt="IWAGPR2021 team"
+			<figure class="right"><img loading="lazy" src="{{ '/images/IWAGPR2021.webp' | relative_url }}" alt="IWAGPR2021 team"
 					width="400" height="300" />
 				<figcaption>Rania Patsia (<em>far right</em>) &amp; Sylwia Majchrowska (<em>2nd from left</em>) won
 					prizes at IWAGPR2021.</figcaption>
@@ -153,11 +162,11 @@ body_id: news
 					her participation in <a href="https://summerofcode.withgoogle.com/">Google Summer of Code</a> (GSoC)
 					2021.</li>
 			</ul>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="rimfax-paper">Paper Highlight - gprMax used for modelling RIMFAX GPR on NASA Mars Rover<span
 					class="subtitle">13-Dec-2020</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/mars-perseverance.jpg' | relative_url }}"
+			<figure class="right"><img loading="lazy" src="{{ '/images/mars-perseverance.webp' | relative_url }}"
 					alt="Mars2020 Perseverance Rover" width="550" height="309" />
 				<figcaption>Mars2020 Perseverance Rover (Copyright: NASA)</figcaption>
 			</figure>
@@ -174,18 +183,17 @@ body_id: news
 				roughness for realistic topographic modelling, have been utilised.</p>
 			<p>The paper is available, open access, at: <a
 					href="https://doi.org/10.1007/s11214-020-00740-4">https://doi.org/10.1007/s11214-020-00740-4</a></p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="workshop2020-videos">Videos released from online workshop<span class="subtitle">10-Aug-2020</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/workshop_videos.png' | relative_url }}"
-					alt="workshop_videos.png" width="294" height="168" /></figure>
+			<figure class="right"><img loading="lazy" src="{{ '/images/workshop_videos.webp' | relative_url }}"
+					alt="YouTube playlist of the 15 workshop session recordings" width="294" height="168" /></figure>
 			<p>We have released video recordings of sessions from our recent online workshop on 'GPR modelling using
 				gprMax' on our YouTube channel, where you can <strong><a
 						href="https://www.youtube.com/playlist?list=PLf_lDHRs1yH6h5T-s-RvPbkdXFMqLrhy4">access a
 						playlist of the event.</a></strong></p>
 			<p>The first of its kind on GPR modelling, the workshop proved to be a great success, and we received a lot
 				of positive feedback from the attendees. Here are a few statistics from the event:</p>
-			<div class="clear-left"></div>
 			<ul>
 				<li>~330 delegates registered for the event.</li>
 				<li>There were <strong>~170 unique viewers per day</strong> from <strong>~44 different countries
@@ -203,8 +211,8 @@ body_id: news
 			</ul>
 
 			<h2 id="workshop2020">3-day online workshop on GPR modelling with gprMax<span class="subtitle">24-Jun-2020</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/gprMax_workshop_flyer_opt.jpg' | relative_url }}"
-					alt="gprMax_workshop_flyer_opt.jpg" width="400" height="283" /></figure>
+			<figure class="right"><img loading="lazy" src="{{ '/images/gprMax_workshop_flyer_opt.webp' | relative_url }}"
+					alt="Flyer for the online workshop, Ground penetrating radar modelling using gprMax, 29-31 July 2020" width="400" height="283" /></figure>
 			<p>A free <strong>3-day online workshop</strong> will take place on <strong>29-31 July 2020</strong>.</p>
 			<p>This workshop replaces the planned face-to-face event that was due to take place 6-7 April 2020 at <a
 					href="https://www.northumbria.ac.uk">Northumbria University</a>, Newcastle, UK, and had to be
@@ -238,11 +246,11 @@ body_id: news
 					<a href="https://www.youtube.com/playlist?list=PLf_lDHRs1yH6h5T-s-RvPbkdXFMqLrhy4">YouTube
 					channel</a>.</p>
 			</details>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="cpc-gpu-paper">Paper Highlight - Our paper on GPU version published in Computer Physics Communications<span
 					class="subtitle">23-Nov-2018</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/cpu_gpu_perf.png' | relative_url }}" alt="CPU and GPU performance"
+			<figure class="right"><img loading="lazy" src="{{ '/images/cpu_gpu_perf.webp' | relative_url }}" alt="CPU and GPU performance"
 					width="400" height="397" />
 				<figcaption>CPU vs. GPU performance (single precision, float32)</figcaption>
 			</figure>
@@ -262,10 +270,10 @@ body_id: news
 					Fiber</a> (USA), and had support from <a href="https://www.nvidia.com/en-gb/">NVIDIA</a> (UK).</p>
 			<p>The paper is open-access and we would appreciate that if you use gprMax and publish your work, <a
 					href="{{ '/publications.shtml' | relative_url }}">you would cite this new paper</a>.</p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="gpr2018-young-scientist">GPR2018 Young Scientist winner uses gprMax<span class="subtitle">23-Jun-2018</span></h2>
-			<figure class="left"><img loading="lazy" src="{{ '/images/sam.jpg' | relative_url }}"
+			<figure class="right"><img loading="lazy" src="{{ '/images/sam.webp' | relative_url }}"
 					alt="GPR2018 Young Scientist winner" width="300" height="225" />
 				<figcaption>Sam wins GPR2018 prize</figcaption>
 			</figure>
@@ -280,7 +288,7 @@ body_id: news
 				used the model as a key component in simulations to investigate using guided GPR waves along metallic
 				cylinders in boreholes for permittivity sounding. You will be able to read Sam's paper when the
 				conference proceedings are published by the IEEE. Well done Sam!</p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="v3-1-release">Version 3.1 - with GPU acceleration - released!<span class="subtitle">19-Jun-2017</span></h2>
 			<p>We are excited to announce the release of version 3.1. Code-named <em>Big
@@ -300,15 +308,15 @@ body_id: news
 			<p>For example, in the figure shown, a model with 400x400x400 = 64 Mcells could run up to 20 times faster on
 				a NVIDIA TITAN X GPU than on 4 cores of
 				a Intel&reg; Core&trade; i7-4790K CPU. These types of speed improvement open up a lot of new
-				opportunities and possibilites for FDTD simulations, not just for GPR!</p>
+				opportunities and possibilities for FDTD simulations, not just for GPR!</p>
 			<p>You can read about how to use the GPU functionality and find full documentation in our <a
 					href="{{ site.docs_url }}">User Guide</a>. Please report any bugs with the code via the Issues
 				feature on <a href="https://github.com/gprmax/gprMax">our GitHub page</a>. For help and general advice
 				on using the software visit our <a href="https://github.com/gprMax/gprMax/discussions">GitHub Discussions</a>.</p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="gpr-imaging-challenge">GPR Imaging Challenge<span class="subtitle">24-May-2017</span></h2>
-			<figure class="right"><img loading="lazy" src="{{ '/images/imaging_challenge_surface_roughness.png' | relative_url }}"
+			<figure class="right"><img loading="lazy" src="{{ '/images/imaging_challenge_surface_roughness.webp' | relative_url }}"
 					alt="Imaging Challenge Model Outline" width="434" height="200" />
 				<figcaption>Imaging challenge model outline</figcaption>
 			</figure>
@@ -329,13 +337,13 @@ body_id: news
 					describing the new version of gprMax</a> has been published in the journal of <a
 					href="http://www.journals.elsevier.com/computer-physics-communications/">Computer Physics
 					Communications</a>. Some of the new advanced features of the software explained in the paper are:
-				<strong>dispersive material simulation</strong> using multi-pole Debye, Drude or Lorenz expressions;
+				<strong>dispersive material simulation</strong> using multi-pole Debye, Drude or Lorentz expressions;
 				<strong>realistic soil modelling</strong>; <strong>rough surface generation</strong>; and the ability to
 				embed <strong>complex transducers and targets</strong>.
 			</p>
 			<p>The paper is open-access and we would appreciate that if you use gprMax and publish your work, <a
 					href="{{ '/publications.shtml' | relative_url }}">you would cite this new paper</a>.</p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
 
 			<h2 id="spectral-soil-properties">Featured project on spectral soil properties<span class="subtitle">02-Aug-2016</span></h2>
 			<p>The latest in our series of <a href="{{ '/' | relative_url }}">showcased projects</a> is by <a
@@ -347,7 +355,8 @@ body_id: news
 				frequency-dependent dielectric properties of different soils.</p>
 
 			<h2 id="screencasts-videos">Screencasts &amp; videos<span class="subtitle">13-Jul-2016</span></h2>
-			<figure class="left"><iframe class="video" width="333" height="250"
+			<figure class="right"><iframe class="video" width="333" height="250" loading="lazy"
+					title="gprMax simulation video: PEC cylinder in heterogeneous and homogeneous half-spaces"
 					src="https://www.youtube.com/embed/g744O_wb14I" allowfullscreen></iframe>
 				<figcaption>PEC cylinder in heterogeneous (left) &amp; homogeneous (right) half-spaces (2D)</figcaption>
 			</figure>
@@ -357,4 +366,6 @@ body_id: news
 				one shown here, that demonstrate how electromagnetic fields propagate in different environments. These
 				are fairly simple 2D models but, nevertheless, are educational and provide some useful insight. We will
 				be adding videos of more complex simulations as well as screencasts of guided example models. </p>
-			<div class="clear-left"></div>
+			<div class="clear-right"></div>
+
+			</div>

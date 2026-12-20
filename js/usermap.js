@@ -193,9 +193,22 @@
 			});
 
 			/* Frame the pins rather than the globe, so the map opens filled
-			   edge to edge instead of padded with empty ocean. */
+			   edge to edge instead of padded with empty ocean.
+
+			   On a narrow screen the info panel spans the top of the map
+			   and sat over Europe, the densest cluster on it. There the
+			   pins are framed in the space below the panel instead. */
 			if (bounds.isValid()) {
-				map.fitBounds(bounds, { padding: [24, 24], animate: false });
+				var info = $('ump-info');
+				var top = 24;
+				if (info && wrap.clientWidth <= 700) {
+					top = info.offsetTop + info.offsetHeight + 12;
+				}
+				map.fitBounds(bounds, {
+					paddingTopLeft: [24, top],
+					paddingBottomRight: [24, 24],
+					animate: false
+				});
 			}
 
 			$('n-pins').textContent = features.length;

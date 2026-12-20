@@ -40,12 +40,15 @@ jobs:
           ref: main
           fetch-depth: 0          # needed for the scopus.bib commit date below
 
-      # Replaces the Apache SSI <!--#flastmod virtual="scopus.bib" -->
-      - name: Stamp bibliography date
+      # Replaces the Apache SSI <!--#flastmod virtual="scopus.bib" -->.
+      # The entry count feeds every "more than N publications" on the site
+      # (_includes/pubcount.html), so the figure cannot fall behind the list.
+      - name: Stamp bibliography date and size
         run: |
           mkdir -p _data
-          printf 'updated: "%s"\n' \
+          printf 'updated: "%s"\ncount: %s\n' \
             "$(git log -1 --format=%cd --date=format:'%d-%m-%Y' -- scopus.bib)" \
+            "$(grep -c '^@' scopus.bib)" \
             > _data/bib.yml
           cat _data/bib.yml
 
