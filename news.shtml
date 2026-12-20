@@ -42,7 +42,7 @@ body_id: news
 			<p>Version 4 adds OpenCL and Apple Metal solvers alongside CUDA and OpenMP, MPI for
 				multi-node simulations, eigenmode ports with S-parameter outputs, near-to-far-field
 				transformations, and a full Python API &mdash; the complete rundown is on the
-				<a href="{{ '/about.shtml' | relative_url }}">About page</a>. Precompiled wheels cover Python 3.11,
+				<a href="{{ '/about.shtml#whats-new' | relative_url }}">About page</a>. Precompiled wheels cover Python 3.11,
 				3.12 and 3.13 on Linux, Windows, and Intel and Apple Silicon macOS.</p>
 
 			<p>If you have existing v3 models, read the

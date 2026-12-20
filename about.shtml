@@ -27,22 +27,62 @@ body_id: about
 
 	<p>Simulations can be accelerated on a range of hardware: the CPU solver is parallelised with <a href="http://www.openmp.org">OpenMP</a>; <a href="https://www.khronos.org/api/opencl">OpenCL</a> supports both CPUs and GPUs; and there are GPU solvers for <a href="https://developer.nvidia.com/cuda-zone">NVIDIA CUDA</a> and <a href="https://developer.apple.com/metal/">Apple Metal</a> on macOS with M-series chips. <a href="https://en.wikipedia.org/wiki/Message_Passing_Interface">MPI</a> support enables larger-scale, multi-node simulations on HPC systems, either by <a href="{{ site.docs_version_url }}/accelerators.html#domain-decomposition">domain decomposition</a> of a single large model or as a <a href="{{ site.docs_version_url }}/accelerators.html#task-farm">task farm</a> across many models. The CPU, CUDA, and OpenCL solvers all offer <a href="{{ site.docs_version_url }}/accelerators.html#solver-precision">single- or double-precision</a> field storage; Metal is single precision. Not every feature runs on every solver &mdash; the User Guide states the supported combinations for each.</p>
 
+	{%- comment -%}
+	  What version 4 added, by what it lets you do. Every statement here is
+	  also made, in more detail, by an item in the feature list below or by
+	  the release item on the News page: keep them in step. The sidebar
+	  announcement and the News item link to #whats-new.
+	{%- endcomment %}
+	<h2 id="whats-new">What&rsquo;s new in version 4</h2>
+
+	<p>Version 4.0.0, released in September 2026, is the biggest release since gprMax was rewritten in
+		Python. These are the main additions. If you have version 3 models, read the
+		<a href="{{ site.docs_version_url }}/migration_v3_v4.html">v3-to-v4 migration guide</a> before updating;
+		the <a href="{{ site.docs_version_url }}/release_notes.html">release notes</a> cover each version since.</p>
+
+	<ul class="new-grid">
+		<li>
+			<h3>More solvers, larger models</h3>
+			<p><a href="{{ site.docs_version_url }}/accelerators.html">OpenCL and Apple Metal solvers</a> join OpenMP and CUDA, and MPI runs multi-node simulations. <a href="{{ site.docs_version_url }}/features.html#symmetry-boundaries">Symmetry boundaries</a> solve half or a quarter of a symmetric problem, and <a href="{{ site.docs_version_url }}/features.html#subgridding">subgridding</a> puts fine geometry inside a coarser model.</p>
+		</li>
+		<li>
+			<h3>A full Python API</h3>
+			<p>Build parameterised models and simulations <a href="{{ site.docs_version_url }}/input_api.html">in Python</a>. <a href="{{ site.docs_version_url }}/studies.html">Reusable studies</a> repeat an experiment over one built geometry, and an <a href="{{ site.docs_version_url }}/inc_Optimisation.html">optimisation toolbox</a> connects a model to an external optimiser.</p>
+		</li>
+		<li>
+			<h3>Antennas and microwave devices</h3>
+			<p><a href="{{ site.docs_version_url }}/eigenmode_port.html">Eigenmode ports</a> with multimode S-parameters, coaxial magnetic-frill and lumped-network feeds, <a href="{{ site.docs_version_url }}/impedance_surfaces.html">surface-impedance boundaries</a> for thick conductors, and far-field radiation patterns, gain and directivity.</p>
+		</li>
+		<li>
+			<h3>Scattering and radar cross section</h3>
+			<p>Plane-wave excitation through a total-field/scattered-field interface, with very low numerical leakage, and radar cross section from the <a href="{{ site.docs_version_url }}/features.html#near-to-far-field-transformations">near-to-far-field transformations</a>.</p>
+		</li>
+		<li>
+			<h3>Bioelectromagnetics and radiometry</h3>
+			<p><a href="{{ site.docs_version_url }}/output.html#absorbed-power-density-and-specific-absorption-rate">Specific absorption rate and absorbed power density</a> outputs, <a href="{{ site.docs_version_url }}/output.html#radiometric-absorption-weighting">radiometric absorption weighting</a>, and geometry import from <a href="{{ site.docs_version_url }}/inc_GeometryImport.html">labelled medical image volumes</a>.</p>
+		</li>
+		<li>
+			<h3>Geometry, materials and toolboxes</h3>
+			<p>Geometry import from <a href="{{ site.docs_version_url }}/inc_STLtoVoxel.html">STL</a> and <a href="{{ site.docs_version_url }}/inc_STEPtoVoxel.html">STEP</a> CAD files, versioned <a href="{{ site.docs_version_url }}/material_databases.html">material databases</a>, <a href="{{ site.docs_version_url }}/inc_LandmineModels.html">landmine models</a>, and toolboxes for Debye fitting, FMCW and SFCW radar, impulse-response synthesis and <a href="{{ site.docs_version_url }}/inc_Marimo.html">Marimo dashboards</a>.</p>
+		</li>
+	</ul>
+
 	<h2>Features</h2>
 
 	<p>gprMax has a comprehensive set of features for general electromagnetic simulation as well as for
-		GPR modelling. Items marked <span class="tag-new">New</span> arrived with v4.0.0. Everything below is
-		described in detail, with examples, in our <a href="https://docs.gprmax.com">User Guide</a>.</p>
+		GPR modelling. Everything below is described in detail, with examples, in our
+		<a href="https://docs.gprmax.com">User Guide</a>.</p>
 
 	<h3>Sources, boundaries &amp; guided structures</h3>
 
 	<figure class="right"><img loading="lazy" decoding="async" src="{{ '/images/ant_geo_detail2.webp' | relative_url }}" alt="Detailed geometry of a GPR antenna" width="352" height="250" /><figcaption>Detailed geometry of a GPR antenna</figcaption></figure>
 
 	<ul>
-		<li>A <a href="{{ site.docs_version_url }}/features.html#excitation-options">wide range of local sources</a>: Hertzian and magnetic dipoles, hard and resistive voltage sources, and transmission-line feeds &mdash; joined in v4 by coaxial <a href="{{ site.docs_version_url }}/output.html#magnetic-frill-source-s11-and-impedance-output">magnetic-frill</a> and <a href="{{ site.docs_version_url }}/output.html#rational-network-port-output">rational lumped-network</a> feeds&nbsp;<span class="tag-new">New</span></li>
-		<li>Plane-wave excitation through a total-field/scattered-field interface, using the discrete plane-wave formulation for very low numerical leakage&nbsp;<span class="tag-new">New</span></li>
-		<li><a href="{{ site.docs_version_url }}/eigenmode_port.html">Eigenmode sources &amp; ports</a> for guided structures &mdash; modal waveguide excitation in 2D and 3D, with multimode S-parameters&nbsp;<span class="tag-new">New</span></li>
-		<li><a href="{{ site.docs_version_url }}/features.html#symmetry-boundaries">PEC and PMC symmetry boundaries</a> &mdash; solve half or a quarter of a symmetric 3D problem at a fraction of the cost, on every solver&nbsp;<span class="tag-new">New</span></li>
-		<li><a href="{{ site.docs_version_url }}/impedance_surfaces.html">Surface-impedance boundaries</a> &mdash; model a thick conductor without meshing its skin depth: the frequency-dependent surface impedance is fitted as a rational (Foster) network, with presets for common metals&nbsp;<span class="tag-new">New</span></li>
+		<li>A <a href="{{ site.docs_version_url }}/features.html#excitation-options">wide range of local sources</a>: Hertzian and magnetic dipoles, hard and resistive voltage sources, and transmission-line feeds &mdash; joined in v4 by coaxial <a href="{{ site.docs_version_url }}/output.html#magnetic-frill-source-s11-and-impedance-output">magnetic-frill</a> and <a href="{{ site.docs_version_url }}/output.html#rational-network-port-output">rational lumped-network</a> feeds</li>
+		<li>Plane-wave excitation through a total-field/scattered-field interface, using the discrete plane-wave formulation for very low numerical leakage</li>
+		<li><a href="{{ site.docs_version_url }}/eigenmode_port.html">Eigenmode sources &amp; ports</a> for guided structures &mdash; modal waveguide excitation in 2D and 3D, with multimode S-parameters</li>
+		<li><a href="{{ site.docs_version_url }}/features.html#symmetry-boundaries">PEC and PMC symmetry boundaries</a> &mdash; solve half or a quarter of a symmetric 3D problem at a fraction of the cost, on every solver</li>
+		<li><a href="{{ site.docs_version_url }}/impedance_surfaces.html">Surface-impedance boundaries</a> &mdash; model a thick conductor without meshing its skin depth: the frequency-dependent surface impedance is fitted as a rational (Foster) network, with presets for common metals</li>
 		<li>A built-in <a href="{{ site.docs_version_url }}/inc_GPRAntennaModels.html">library of antenna models</a> that behave like commercial GPR antennas: GSSI 1.5 GHz, 400 MHz and 2 GHz palm, and MALA 1.2 GHz</li>
 		<li>Advanced <a href="{{ site.docs_version_url }}/features.html#perfectly-matched-layer-pml-absorbing-boundary-conditions">higher-order and multipole PML absorbing boundaries</a>, with every parameter customisable</li>
 	</ul>
@@ -52,8 +92,8 @@ body_id: about
 	<figure class="right"><img loading="lazy" decoding="async" src="{{ '/images/ant_3Dpatt2.webp' | relative_url }}" alt="3D radiation pattern of a GPR antenna" width="310" height="325" /><figcaption>3D antenna radiation pattern</figcaption></figure>
 
 	<ul>
-		<li><a href="{{ site.docs_version_url }}/features.html#near-to-far-field-transformations">Near-to-far-field transformations</a> &mdash; Kirchhoff surface-integral (KSIR) and equivalent-current formulations, each in the time or frequency domain, including antennas over planar layered ground; KSIR also reconstructs fields at finite distances. These supply radiation patterns, antenna gain and directivity, and radar cross section (RCS)&nbsp;<span class="tag-new">New</span></li>
-		<li><a href="{{ site.docs_version_url }}/output.html#absorbed-power-density-and-specific-absorption-rate">Specific absorption rate (SAR) and absorbed power density</a> outputs for bioelectromagnetics and dosimetry, with <a href="{{ site.docs_version_url }}/output.html#radiometric-absorption-weighting">radiometric absorption weighting</a> for radiometry&nbsp;<span class="tag-new">New</span></li>
+		<li><a href="{{ site.docs_version_url }}/features.html#near-to-far-field-transformations">Near-to-far-field transformations</a> &mdash; Kirchhoff surface-integral (KSIR) and equivalent-current formulations, each in the time or frequency domain, including antennas over planar layered ground; KSIR also reconstructs fields at finite distances. These supply radiation patterns, antenna gain and directivity, and radar cross section (RCS)</li>
+		<li><a href="{{ site.docs_version_url }}/output.html#absorbed-power-density-and-specific-absorption-rate">Specific absorption rate (SAR) and absorbed power density</a> outputs for bioelectromagnetics and dosimetry, with <a href="{{ site.docs_version_url }}/output.html#radiometric-absorption-weighting">radiometric absorption weighting</a> for radiometry</li>
 		<li>S11 and input impedance from voltage, transmission-line, magnetic-frill and rational-network sources, and full <a href="{{ site.docs_version_url }}/output.html#eigenmode-port-and-s-parameter-output">multi-port S-parameters</a> from eigenmode ports; field snapshots and geometry views</li>
 	</ul>
 
@@ -61,22 +101,22 @@ body_id: about
 
 	<ul>
 		<li><a href="{{ site.docs_version_url }}/features.html#dispersive-materials">Dispersive materials</a> (multi-pole Debye, Lorentz, or Drude) and <a href="{{ site.docs_version_url }}/features.html#anisotropic-materials">anisotropy</a></li>
-		<li><a href="{{ site.docs_version_url }}/features.html#dielectric-smoothing">Dielectric smoothing</a> at material interfaces &mdash; v4 adds a flux-continuous magnetic average and optional averaging of dispersive materials&nbsp;<span class="tag-new">New</span></li>
-		<li>Versioned <a href="{{ site.docs_version_url }}/material_databases.html">material databases</a> &mdash; reusable electromagnetic properties without copying pole lists into every model&nbsp;<span class="tag-new">New</span></li>
+		<li><a href="{{ site.docs_version_url }}/features.html#dielectric-smoothing">Dielectric smoothing</a> at material interfaces &mdash; v4 adds a flux-continuous magnetic average and optional averaging of dispersive materials</li>
+		<li>Versioned <a href="{{ site.docs_version_url }}/material_databases.html">material databases</a> &mdash; reusable electromagnetic properties without copying pole lists into every model</li>
 		<li>Modelling of <a href="{{ site.docs_version_url }}/features.html#realistic-soils-heterogeneous-objects-and-rough-surfaces">soils with realistic dielectric and geometric properties</a>, heterogeneous objects, and rough surfaces</li>
-		<li>Tagged geometry import from <a href="{{ site.docs_version_url }}/inc_STLtoVoxel.html">STL</a> and <a href="{{ site.docs_version_url }}/inc_STEPtoVoxel.html">STEP</a> CAD files, and from <a href="{{ site.docs_version_url }}/inc_GeometryImport.html">labelled medical image volumes and scientific meshes</a>&nbsp;<span class="tag-new">New</span></li>
-		<li>Ready-made geometries: the <a href="{{ site.docs_version_url }}/inc_AustinMan.html">AustinMan &amp; AustinWoman human phantoms</a>, joined in v4 by <a href="{{ site.docs_version_url }}/inc_LandmineModels.html">PMA-1, PMN and TS-50 landmine models</a>&nbsp;<span class="tag-new">New</span></li>
-		<li><a href="{{ site.docs_version_url }}/features.html#subgridding">Subgridding</a> &mdash; fine geometry inside a coarser model, on the CPU and CUDA solvers&nbsp;<span class="tag-new">New</span></li>
+		<li>Tagged geometry import from <a href="{{ site.docs_version_url }}/inc_STLtoVoxel.html">STL</a> and <a href="{{ site.docs_version_url }}/inc_STEPtoVoxel.html">STEP</a> CAD files, and from <a href="{{ site.docs_version_url }}/inc_GeometryImport.html">labelled medical image volumes and scientific meshes</a></li>
+		<li>Ready-made geometries: the <a href="{{ site.docs_version_url }}/inc_AustinMan.html">AustinMan &amp; AustinWoman human phantoms</a>, joined in v4 by <a href="{{ site.docs_version_url }}/inc_LandmineModels.html">PMA-1, PMN and TS-50 landmine models</a></li>
+		<li><a href="{{ site.docs_version_url }}/features.html#subgridding">Subgridding</a> &mdash; fine geometry inside a coarser model, on the CPU and CUDA solvers</li>
 	</ul>
 
 	<h3>Workflow &amp; scripting</h3>
 
 	<ul>
-		<li>A full <a href="{{ site.docs_version_url }}/input_api.html">Python API</a> for building parameterised models and simulations programmatically&nbsp;<span class="tag-new">New</span></li>
-		<li><a href="{{ site.docs_version_url }}/features.html#two-dimensional-tm-and-te-modes">2D TM and TE modes</a> as well as full 3D &mdash; TE is new in v4&nbsp;<span class="tag-new">New</span></li>
-		<li><a href="{{ site.docs_version_url }}/studies.html">Reusable studies</a> &mdash; point-source acquisitions, terminal drives, voltage- and modal-port S matrices, and plane-wave sweeps over one built geometry&nbsp;<span class="tag-new">New</span></li>
-		<li>An <a href="{{ site.docs_version_url }}/inc_Optimisation.html">optimisation toolbox</a> that connects a model&rsquo;s geometry and material parameters to an external optimiser&nbsp;<span class="tag-new">New</span></li>
-		<li>Toolboxes shipped under <code>gprMax.toolboxes</code>: <a href="{{ site.docs_version_url }}/inc_AntennaPatterns.html">antenna patterns</a> and <a href="{{ site.docs_version_url }}/inc_Materials.html">reusable material definitions</a>, joined in v4 by <a href="{{ site.docs_version_url }}/inc_DebyeFit.html">DebyeFit</a> (multi-pole Debye fitting, including the CRIM mixing model), <a href="{{ site.docs_version_url }}/inc_FMCW.html">FMCW</a> and <a href="{{ site.docs_version_url }}/inc_SFCW.html">SFCW</a> radar, <a href="{{ site.docs_version_url }}/inc_ImpulseResponse.html">impulse-response synthesis</a>, and <a href="{{ site.docs_version_url }}/inc_Marimo.html">Marimo</a> dashboards &mdash; several of them begun as <a href="https://github.com/gprMax/GSoC">Google Summer of Code</a> projects&nbsp;<span class="tag-new">New</span></li>
+		<li>A full <a href="{{ site.docs_version_url }}/input_api.html">Python API</a> for building parameterised models and simulations programmatically</li>
+		<li><a href="{{ site.docs_version_url }}/features.html#two-dimensional-tm-and-te-modes">2D TM and TE modes</a> as well as full 3D &mdash; TE is new in v4</li>
+		<li><a href="{{ site.docs_version_url }}/studies.html">Reusable studies</a> &mdash; point-source acquisitions, terminal drives, voltage- and modal-port S matrices, and plane-wave sweeps over one built geometry</li>
+		<li>An <a href="{{ site.docs_version_url }}/inc_Optimisation.html">optimisation toolbox</a> that connects a model&rsquo;s geometry and material parameters to an external optimiser</li>
+		<li>Toolboxes shipped under <code>gprMax.toolboxes</code>: <a href="{{ site.docs_version_url }}/inc_AntennaPatterns.html">antenna patterns</a> and <a href="{{ site.docs_version_url }}/inc_Materials.html">reusable material definitions</a>, joined in v4 by <a href="{{ site.docs_version_url }}/inc_DebyeFit.html">DebyeFit</a> (multi-pole Debye fitting, including the CRIM mixing model), <a href="{{ site.docs_version_url }}/inc_FMCW.html">FMCW</a> and <a href="{{ site.docs_version_url }}/inc_SFCW.html">SFCW</a> radar, <a href="{{ site.docs_version_url }}/inc_ImpulseResponse.html">impulse-response synthesis</a>, and <a href="{{ site.docs_version_url }}/inc_Marimo.html">Marimo</a> dashboards &mdash; several of them begun as <a href="https://github.com/gprMax/GSoC">Google Summer of Code</a> projects</li>
 		<li>Open, robust file formats: HDF5 outputs, and VTKHDF geometry and snapshot files for ParaView 5.12 or newer</li>
 	</ul>
 

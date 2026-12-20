@@ -22,8 +22,8 @@
       # Data files are not rendered through Liquid, so this cannot use
       # site.install_url — keep the two in step by hand.
       href: https://docs.gprmax.com/en/latest/inc_README.html#installation
-    - text: Rundown
-      href: /about.shtml
+    - text: What's new
+      href: /about.shtml#whats-new
 
 - title: GPR2026 conference
   date: 2026-02-12
