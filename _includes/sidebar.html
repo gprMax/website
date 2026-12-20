@@ -12,6 +12,11 @@
 
 <aside id="floating-panel">
 
+	{%- comment -%}
+	  The home page passes get=false: its hero carries the install command
+	  and these same links, so the panel would only repeat them.
+	{%- endcomment %}
+	{%- unless include.get == false %}
 	<div class="stats-container">
 		<details open class="keep-open">
 			<summary>
@@ -27,6 +32,7 @@
 			</p>
 		</details>
 	</div>
+	{%- endunless %}
 
 	<div class="stats-container">
 		<details open>

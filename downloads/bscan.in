@@ -1,0 +1,16 @@
+#domain_mode: TM
+#domain: 0.240 0.210 inf
+#dx_dy_dz: 0.002 0.002 0.002
+#time_window: 3e-9
+
+## Soil, with a metal pipe buried 90 mm down
+#material: 6 0 1 0 soil
+#box: 0 0 0 0.240 0.170 inf soil
+#cylinder: 0.120 0.080 0 0.120 0.080 inf 0.010 pec
+
+## A 1.5 GHz source and a receiver, moved 2 mm along the surface each run
+#waveform: ricker 1 1.5e9 pulse
+#hertzian_dipole: z 0.040 0.170 inf pulse
+#rx: 0.080 0.170 inf
+#src_steps: 0.002 0 0
+#rx_steps: 0.002 0 0

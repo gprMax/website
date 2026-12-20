@@ -1,0 +1,80 @@
+{%- comment -%}
+  What a link to this page looks like when it is pasted into Slack,
+  LinkedIn, Zulip or a search result: Open Graph (which X also reads), and
+  schema.org structured data.
+
+  Expects `description` and `canonical`, captured by the layout. One
+  image for every page: /images/social-card.png, 1200 x 630, made by
+  tools/figures/social-card.html.
+
+  jsonify does the quoting in the JSON block, so a quotation mark in a
+  title or description cannot break it.
+{%- endcomment -%}
+<meta property="og:site_name" content="{{ site.title }}" />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="en_GB" />
+	<meta property="og:title" content="{{ page.title | escape }}" />
+	<meta property="og:description" content="{{ description }}" />
+	<meta property="og:url" content="{{ canonical }}" />
+	<meta property="og:image" content="{{ '/images/social-card.png' | absolute_url }}" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="gprMax: an open source, general-purpose research platform for time-domain computational electromagnetics. Beside the words, a simulated pulse spreading through layered ground." />
+	<meta name="twitter:card" content="summary_large_image" />
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "WebSite",
+				"@id": {{ '/#website' | absolute_url | jsonify }},
+				"url": {{ '/' | absolute_url | jsonify }},
+				"name": {{ site.title | jsonify }},
+				"inLanguage": "en-GB"
+			},
+			{
+				"@type": "WebPage",
+				"@id": {{ canonical | append: '#page' | jsonify }},
+				"url": {{ canonical | jsonify }},
+				"name": {{ page.title | jsonify }},
+				"description": {{ description | jsonify }},
+				"isPartOf": { "@id": {{ '/#website' | absolute_url | jsonify }} },
+				"about": { "@id": {{ '/#software' | absolute_url | jsonify }} }
+			}
+			{%- if page.url == '/' -%}
+			,
+			{
+				"@type": "SoftwareApplication",
+				"@id": {{ '/#software' | absolute_url | jsonify }},
+				"name": {{ site.title | jsonify }},
+				"description": {{ site.description | jsonify }},
+				"url": {{ '/' | absolute_url | jsonify }},
+				"image": {{ '/images/social-card.png' | absolute_url | jsonify }},
+				"applicationCategory": "Electromagnetic simulation software",
+				"operatingSystem": "Linux, macOS, Windows",
+				{%- if site.data.project.version %}
+				"softwareVersion": {{ site.data.project.version | jsonify }},
+				{%- endif %}
+				"license": "https://www.gnu.org/licenses/gpl-3.0.html",
+				"isAccessibleForFree": true,
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+				"downloadUrl": "https://pypi.org/project/gprMax/",
+				"softwareHelp": { "@type": "CreativeWork", "url": {{ site.docs_url | jsonify }} },
+				"sameAs": [ {{ site.repo_url | jsonify }}, "https://pypi.org/project/gprMax/" ],
+				"citation": {
+					"@type": "ScholarlyArticle",
+					"name": "gprMax: Open source software to simulate electromagnetic wave propagation for Ground Penetrating Radar",
+					"author": [
+						{ "@type": "Person", "name": "Craig Warren" },
+						{ "@type": "Person", "name": "Antonios Giannopoulos" },
+						{ "@type": "Person", "name": "Iraklis Giannakis" }
+					],
+					"isPartOf": { "@type": "Periodical", "name": "Computer Physics Communications" },
+					"datePublished": "2016",
+					"sameAs": "https://doi.org/10.1016/j.cpc.2016.08.020"
+				}
+			}
+			{%- endif %}
+		]
+	}
+	</script>

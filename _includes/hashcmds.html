@@ -1,0 +1,36 @@
+{%- comment -%}
+  A gprMax input file (hash commands), marked up line by line so it can be
+  coloured like the Python beside it. Rouge has no lexer for the format.
+
+    {% capture src %}{% include_relative downloads/bscan.in %}{% endcapture %}
+    {% include hashcmds.html src=src %}
+
+  A line starting with ## is a comment, a line starting with one # is a
+  command whose name runs to the first colon, and anything else is passed
+  through. The text of every line is unchanged, so what the Copy button
+  takes from this is the file itself.
+{%- endcomment -%}
+{%- comment -%}
+  The line break is output from a variable: Liquid drops the body of a
+  block that holds nothing but whitespace, so a bare newline inside the
+  loop would vanish.
+{%- endcomment -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- assign lines = include.src | newline_to_br | split: '<br />' -%}
+<pre class="hashcmds"><code>
+{%- for raw in lines -%}
+	{%- assign line = raw | strip -%}
+	{%- assign lead = line | slice: 0, 2 -%}
+	{%- assign first = line | slice: 0 -%}
+	{%- if lead == '##' -%}
+		<span class="c1">{{ line | escape }}</span>
+	{%- elsif first == '#' -%}
+		{%- assign name = line | split: ':' | first -%}
+		<span class="k">{{ name | escape }}:</span>{{ line | remove_first: name | remove_first: ':' | escape }}
+	{%- else -%}
+		{{ line | escape }}
+	{%- endif -%}
+	{%- unless forloop.last -%}{{ nl }}{%- endunless -%}
+{%- endfor -%}
+</code></pre>

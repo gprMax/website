@@ -242,13 +242,15 @@ html[data-theme='dark'] .invert-dark {
    Logos and paired artwork are excluded: they have their own dark assets. */
 @media (prefers-color-scheme: dark) {
     html:not([data-theme='light']) #main-content figure img,
-    html:not([data-theme='light']) .showcase-thumb {
+    html:not([data-theme='light']) .showcase-thumb,
+    html:not([data-theme='light']) .example-thumb {
         filter: brightness(0.88);
     }
 }
 
 html[data-theme='dark'] #main-content figure img,
-html[data-theme='dark'] .showcase-thumb {
+html[data-theme='dark'] .showcase-thumb,
+html[data-theme='dark'] .example-thumb {
     filter: brightness(0.88);
 }
 
@@ -1971,4 +1973,851 @@ html[data-theme='light'] .only-dark {
 #main-content .credits dd {
     margin: 1px 0 0 0;
     line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   18. HOME PAGE
+   Hero, showcase filter, quick start and example gallery.
+   The page opens on gprMax itself -- its own output, its install command
+   -- and the showcase of other people's work follows.
+
+   None of these blocks is a <figure>: section 8 lays figures out as
+   tables with centred captions, and dims their images in dark mode, and
+   the hero and the plot have their own artwork for each theme.
+   -------------------------------------------------------------------------- */
+
+/* ---- Hero ---------------------------------------------------------------- */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+    gap: 20px 44px;
+    align-items: center;
+    padding: 14px 0 6px 0;
+}
+
+/* The one heading on the site larger than the 1.9rem page title: this is
+   the statement of what gprMax is, not the name of a page. */
+.hero h1 {
+    font-size: clamp(1.9rem, 1.16rem + 1.21vw, 2.25rem);
+    line-height: 1.14;
+    letter-spacing: -0.012em;
+    padding: 0 0 14px 0;
+    text-wrap: balance;
+}
+
+#main-content .hero-kicker {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0 0 8px 0;
+}
+
+#main-content .hero-sub {
+    font-size: var(--text-lg);
+    line-height: 1.6;
+    max-width: 33em;
+    padding: 0 0 18px 0;
+}
+
+/* The install command, set as something to copy rather than to read. */
+.install {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 100%;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.install-cmd {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 0.9375rem;
+    line-height: 30px;
+    white-space: nowrap;
+    color: var(--text);
+}
+
+.install-prompt {
+    color: var(--text-secondary);
+    user-select: none;
+}
+
+/* Copy buttons (js/copy.js reveals them). A fixed minimum width, so the
+   button does not jump when its label changes to "Copied". */
+.copy-btn {
+    min-width: 64px;
+    padding: 4px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--page);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    color: var(--heading);
+    border-color: var(--heading);
+}
+
+.copy-btn.is-copied {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.copy-btn:focus-visible,
+.chip:focus-visible,
+.segmented button:focus-visible,
+.hero-toggle:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+
+#main-content .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    max-width: none;
+    padding: 18px 0 0 0;
+    font-weight: 600;
+}
+
+/* The star count beside the GitHub link (_data/project.yml). */
+.hero-stars {
+    margin-left: 3px;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+
+/* The page's one primary action. .btn-sm is its sidebar-sized sibling. */
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-text) !important;
+    font-weight: 700;
+    line-height: 1.5;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    text-decoration: none !important;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+/* The wavefield. Poster images underneath, the video over them once it
+   has a frame to show (js/hero.js adds .is-live). The frame's border is
+   what makes the picture a figure: a decoded video is never exactly the
+   page colour, and an unframed one shows a faint seam. */
+.hero-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 2;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.hero-frame img,
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-video {
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.hero-frame.is-live .hero-video {
+    opacity: 1;
+}
+
+/* What is in the ground. Positioned in the markup as percentages of the
+   frame, from the model's coordinates; the halo keeps them legible while
+   a wavefront passes underneath. */
+.hero-label {
+    position: absolute;
+    font-size: var(--text-2xs);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    text-shadow: 0 0 3px var(--page), 0 0 3px var(--page), 0 0 6px var(--page);
+    pointer-events: none;
+}
+
+.hero-label-mid {
+    transform: translateY(-50%);
+}
+
+/* Sits on the surface, above the point the pulse leaves from. */
+.hero-label-source {
+    transform: translate(-50%, -100%);
+    padding-bottom: 9px;
+}
+
+.hero-label-source::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 1px;
+    margin-left: -4px;
+    border: 4px solid transparent;
+    border-top: 6px solid var(--text-secondary);
+    border-bottom: 0;
+}
+
+.hero-toggle {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--page);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.hero-toggle[hidden] {
+    display: none;
+}
+
+.hero-toggle:hover {
+    color: var(--heading);
+    border-color: var(--border-strong);
+}
+
+#main-content .hero-caption {
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: none;
+    padding: 8px 2px 0 2px;
+}
+
+/* ---- Sections ------------------------------------------------------------ */
+#main-content .section-lede {
+    max-width: var(--measure);
+    padding: 0 0 14px 0;
+}
+
+/* The sidebar follows the hero here, not an h1, and the heading beside
+   it carries its space as padding: drop the panel by the same amount so
+   its top edge meets the heading's first line. */
+@media (min-width: 1101px) {
+    body#home #floating-panel {
+        margin-top: 30px;
+    }
+}
+
+/* ---- Showcase: filter and suggest ---------------------------------------- */
+.showcase-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 14px 0;
+}
+
+.showcase-filter[hidden],
+.showcase-item[hidden] {
+    display: none;
+}
+
+.chip {
+    padding: 4px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--page);
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.chip:hover {
+    color: var(--heading);
+    border-color: var(--heading);
+}
+
+.chip[aria-pressed='true'] {
+    background: var(--heading);
+    border-color: var(--heading);
+    color: var(--page);
+}
+
+#main-content .showcase-suggest {
+    max-width: none;
+    margin: -16px 0 0 0;
+    padding: 0 0 10px 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+}
+
+/* ---- Quick start --------------------------------------------------------- */
+/* Full width, below the sidebar: code needs the room. */
+.quickstart,
+.examples {
+    clear: both;
+}
+
+.quickstart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    gap: 4px 28px;
+    align-items: start;
+}
+
+.quickstart-step h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 0 9px 0;
+    font-size: var(--text-md);
+}
+
+/* Step 1's heading shares its row with the Python API / input file
+   toggle, which drops beneath it when the two no longer fit. */
+.step-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 6px 0 9px 0;
+}
+
+.step-head h3 {
+    padding: 0;
+}
+
+/* A two-way switch: one pill, the chosen half filled. The same weight
+   and size as the showcase's filter chips. */
+.segmented {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--page);
+}
+
+.segmented[hidden] {
+    display: none;
+}
+
+.segmented button {
+    padding: 3px 13px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.segmented button:hover {
+    color: var(--heading);
+}
+
+.segmented button[aria-pressed='true'] {
+    background: var(--heading);
+    color: var(--page);
+}
+
+/* The section's data-input (set by the inline script beside the toggle)
+   chooses which format's code and run command are shown. */
+.quickstart[data-input='python'] [data-for='hash'],
+.quickstart[data-input='hash'] [data-for='python'] {
+    display: none;
+}
+
+/* Without JavaScript there is no toggle and both formats show, one
+   above the other: space the two files apart and name the two sets of
+   commands. The labels are not needed once one set is chosen. */
+.quickstart-step .code-card + .code-card {
+    margin-top: 12px;
+}
+
+#main-content .run-label {
+    max-width: none;
+    padding: 9px 16px 0 16px;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.quickstart[data-input] .run-label {
+    display: none;
+}
+
+.run-label + pre.shell + .run-label {
+    border-top: 1px solid var(--border);
+}
+
+.quickstart-step .code-card + h3 {
+    padding-top: 20px;
+}
+
+.step-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--heading-body);
+    color: var(--page);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+/* A block of code or commands with an optional title bar. Also used for
+   the BibTeX entry on Publications. */
+.code-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.code-card-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 8px 7px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--text-xs);
+}
+
+.code-card-name {
+    margin-right: auto;
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+}
+
+/* Download and the like: a line of 12px type is a 15px target. */
+.code-card-bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+/* Jekyll's highlighter wraps its output in a <figure>; undo section 8. */
+.code-card figure.highlight {
+    display: block;
+    margin: 0;
+    max-width: none;
+}
+
+.code-card pre {
+    margin: 0;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+.code-card pre.shell {
+    font-size: var(--text-xs);
+    line-height: 1.75;
+}
+
+.code-card pre code {
+    font-size: inherit;
+}
+
+/* Syntax colours for the highlighter's token classes, from the site's
+   own tokens so the code follows the theme: keywords in the body-heading
+   colour, strings in the accent, numbers and builtins in the link blue. */
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .sd {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.highlight .k,
+.highlight .kn,
+.highlight .kc,
+.highlight .ow {
+    color: var(--heading-body);
+    font-weight: 600;
+}
+
+.highlight .s,
+.highlight .s1,
+.highlight .s2 {
+    color: var(--accent);
+}
+
+.highlight .m,
+.highlight .mi,
+.highlight .mf,
+.highlight .nb {
+    color: var(--link);
+}
+
+/* The B-scan. The image is the data; ticks, labels and notes are HTML
+   over and around it, so they keep their size when the plot shrinks. */
+.plot {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 4px;
+    padding: 4px 8px 0 0;
+}
+
+.plot-ylabel {
+    grid-row: 1;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding-bottom: 22px;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+.plot-box {
+    position: relative;
+    grid-column: 2;
+    aspect-ratio: 4 / 3;
+    margin: 6px 0 24px 18px;
+    border: 1px solid var(--border-strong);
+    background: var(--page);
+}
+
+.plot-box img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.plot-tick {
+    position: absolute;
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+
+.plot-tick-y {
+    right: 100%;
+    margin-right: 8px;
+    transform: translateY(-50%);
+}
+
+.plot-tick-x {
+    top: 100%;
+    margin-top: 8px;
+    transform: translateX(-50%);
+}
+
+/* tick marks */
+.plot-tick::after {
+    content: "";
+    position: absolute;
+    background: var(--border-strong);
+}
+
+.plot-tick-y::after {
+    left: 100%;
+    top: 50%;
+    width: 5px;
+    height: 1px;
+    margin-left: 3px;
+}
+
+.plot-tick-x::after {
+    left: 50%;
+    bottom: 100%;
+    width: 1px;
+    height: 5px;
+    margin-bottom: 3px;
+}
+
+.plot-note {
+    position: absolute;
+    font-size: var(--text-xs);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--text);
+    text-shadow: 0 0 3px var(--page), 0 0 3px var(--page), 0 0 6px var(--page);
+}
+
+.plot-xlabel {
+    grid-column: 2;
+    padding-left: 18px;
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+}
+
+#main-content .plot-caption {
+    max-width: none;
+    padding: 10px 0 0 0;
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* ---- Example gallery ----------------------------------------------------- */
+#main-content .example-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    list-style: none;
+    margin: 4px 0 14px 0;
+    padding: 0;
+}
+
+#main-content .example-grid li {
+    max-width: none;
+    padding: 0;
+}
+
+/* The same card as the showcase, as a link out to the documentation. */
+.example-card:link,
+.example-card:visited {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--page);
+    text-decoration: none;
+}
+
+.example-card:hover {
+    border-color: var(--border-strong);
+}
+
+.example-card:hover .example-title {
+    color: var(--heading);
+    text-decoration: underline;
+}
+
+.example-card:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+    border-radius: var(--radius-lg);
+}
+
+/* Documentation figures are plots on white: the white stays white in
+   both themes (dimmed in dark mode with the other content images) so a
+   letterboxed plot has no visible edge inside its card. */
+.example-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.example-body {
+    display: block;
+    padding: 12px 13px 14px 13px;
+}
+
+.example-title {
+    display: block;
+    padding-top: 7px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--text-md);
+    line-height: 1.35;
+    color: var(--heading-body);
+}
+
+.example-sum {
+    display: block;
+    padding-top: 5px;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+#main-content .examples-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    max-width: none;
+    padding: 0 0 6px 0;
+    font-size: var(--text-md);
+    font-weight: 600;
+}
+
+.examples-more a {
+    padding: 2px 0;
+}
+
+/* ---- Citation tools (Publications) --------------------------------------- */
+/* A two-part badge in the manner of the ones on a repository's front
+   page, drawn here rather than fetched from a badge service. */
+.doi-badge:link,
+.doi-badge:visited {
+    display: inline-flex;
+    vertical-align: middle;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 400;
+    line-height: 22px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.doi-badge-key {
+    padding: 0 6px;
+    background: var(--heading-body);
+    color: var(--page);
+    font-weight: 600;
+}
+
+.doi-badge-value {
+    padding: 0 7px;
+    background: var(--page);
+    color: var(--link);
+}
+
+.doi-badge:hover .doi-badge-value {
+    text-decoration: underline;
+}
+
+.cite-card {
+    max-width: calc(var(--measure) + 34px);
+    margin: 2px 0 18px 0;
+}
+
+/* ---- Home page, narrower screens ----------------------------------------- */
+@media (max-width: 1100px) {
+    /* The stacked order (see section 11) lifts the sidebar above
+       everything but a page's h1 and lede. Here the hero is that
+       opening, so it goes first. */
+    body#home #main-content > .hero {
+        order: -3;
+        margin-bottom: 14px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero {
+        column-gap: 28px;
+    }
+
+    .quickstart-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #main-content .example-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* The hero keeps its two columns as far down as they hold a heading:
+   stacked on a tablet the picture alone was 580px tall. */
+@media (max-width: 760px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 4px;
+    }
+}
+
+@media (max-width: 560px) {
+    /* Six full-width cards were 2,300px of a phone page. The gallery is a
+       set of ways in, not something to read: two columns, picture and
+       title, and the sentence waits for the documentation. */
+    #main-content .example-grid {
+        gap: 10px;
+    }
+
+    .example-sum {
+        display: none;
+    }
+
+    .example-body {
+        padding: 10px 10px 12px 10px;
+    }
+
+    /* One size down, so more of each line of code fits before it scrolls. */
+    .code-card pre {
+        font-size: var(--text-xs);
+    }
+}
+
+/* Touch targets, as in the sidebar's action row (section 11). */
+@media (max-width: 820px), (pointer: coarse) {
+    #main-content .hero-actions {
+        gap: 0 6px;
+    }
+
+    .hero-actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .hero-actions a:not(.btn) {
+        padding: 0 9px;
+    }
+
+    .hero-actions .btn {
+        padding: 0 22px;
+        margin-right: 8px;
+    }
+
+    .copy-btn {
+        min-height: 36px;
+        padding: 0 14px;
+    }
+
+    .chip,
+    .segmented button {
+        min-height: 36px;
+        padding: 0 14px;
+    }
+
+    .code-card-bar a {
+        min-height: 36px;
+    }
+
+    .showcase-filter {
+        gap: 8px;
+    }
+
+    .hero-toggle {
+        width: 44px;
+        height: 44px;
+    }
 }

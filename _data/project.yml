@@ -1,0 +1,8 @@
+# What the home page quotes about the project. Written daily by
+# .github/scripts/collect_project.py (the stats workflow) -- edit that,
+# not this. A source that could not be reached keeps its last value.
+#   version  latest release on PyPI
+#   stars    GitHub stars on gprMax/gprMax
+updated: "2026-12-20"
+version: "4.0.2"
+stars: 916

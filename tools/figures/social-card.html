@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  The image a link to gprmax.org shows when it is pasted into Slack,
+  LinkedIn, Zulip and the like (og:image, _includes/social.html).
+
+  Open this file in a browser window sized 1200 x 630 and screenshot it to
+  images/social-card.png, or with headless Chrome:
+
+    chrome --headless --screenshot=images/social-card.png \
+           --window-size=1200,630 --hide-scrollbars tools/figures/social-card.html
+
+  It reads the logo, the body font and the hero poster from the site, so
+  it follows them when they change.
+-->
+<head>
+<meta charset="utf-8" />
+<title>gprMax social card</title>
+<style>
+	@font-face {
+		font-family: 'IBM Plex Sans';
+		src: url(../../css/fonts/IBMPlexSans-latin-var.woff2) format('woff2');
+		font-weight: 100 700;
+		font-stretch: 75% 100%;
+	}
+	html, body { margin: 0; }
+	body {
+		position: relative;
+		width: 1200px;
+		height: 630px;
+		overflow: hidden;
+		background: #ffffff;
+		font-family: 'IBM Plex Sans', sans-serif;
+	}
+	/* The wavefield fills the right of the card and fades into the page. */
+	.field {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 945px;
+		height: 630px;
+		background: url(../../images/hero/wavefield-light.webp) center / cover no-repeat;
+	}
+	.fade {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(90deg, #ffffff 0, #ffffff 33%, rgba(255, 255, 255, 0.86) 48%, rgba(255, 255, 255, 0) 74%);
+	}
+	.copy {
+		position: absolute;
+		left: 64px;
+		top: 0;
+		bottom: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		width: 600px;
+	}
+	.copy img { display: block; width: 470px; height: auto; margin-left: -6px; }
+	.kicker { margin: 30px 0 0; font-size: 25px; font-weight: 700; color: #1656b8; }
+	.strap { margin: 8px 0 0; font-size: 41px; line-height: 1.14; font-weight: 700; letter-spacing: -0.012em; color: #55037f; text-wrap: balance; }
+	.url { margin: 34px 0 0; font-size: 25px; font-weight: 600; color: #5b5670; }
+	.rule { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(90deg, #1656b8, #55037f 45%, #c42b91); }
+</style>
+</head>
+<body>
+	<div class="field"></div>
+	<div class="fade"></div>
+	<div class="copy">
+		<img src="../../images/logo_gprMax_v4@2x.png" alt="gprMax" />
+		<p class="kicker">Open source &middot; Finite-Difference Time-Domain</p>
+		<p class="strap">A general&#8209;purpose research platform for time&#8209;domain computational electromagnetics</p>
+		<p class="url">gprmax.org</p>
+	</div>
+	<div class="rule"></div>
+</body>
+</html>

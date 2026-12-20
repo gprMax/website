@@ -34,6 +34,9 @@ users/*
 # OS noise
 .DS_Store
 
+# Python bytecode from tools/ and .github/scripts/
+__pycache__/
+
 # Cloudflare Worker: local secrets and build state, never committed.
 worker/.dev.vars
 worker/node_modules/

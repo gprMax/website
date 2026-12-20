@@ -1,0 +1,17 @@
+{%- comment -%}
+  A whole number with thousands separators: {% include thousands.html n=1753 %}
+  gives 1,753. Whitespace-trimmed, so it can sit mid-sentence. Handles up
+  to nine digits; a missing value prints nothing rather than a zero that
+  would read as a real figure.
+{%- endcomment -%}
+{%- assign th_s = include.n | append: '' -%}
+{%- assign th_len = th_s | size -%}
+{%- if th_len > 6 -%}
+{%- assign th_head = th_len | minus: 6 -%}
+{{- th_s | slice: 0, th_head }},{{ th_s | slice: -6, 3 }},{{ th_s | slice: -3, 3 -}}
+{%- elsif th_len > 3 -%}
+{%- assign th_head = th_len | minus: 3 -%}
+{{- th_s | slice: 0, th_head }},{{ th_s | slice: -3, 3 -}}
+{%- else -%}
+{{- th_s -}}
+{%- endif -%}

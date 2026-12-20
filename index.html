@@ -8,18 +8,74 @@ body_id: home
 ---
 
 
-			<h1>What people are doing with gprMax</h1>
+			<section class="hero" aria-labelledby="hero-title">
+				<div class="hero-copy">
+					<p class="hero-kicker"><a href="{{ site.releases_url }}">Version {{ site.data.project.version }}</a> &middot; free and open source &middot; in development since 1996</p>
+					<h1 id="hero-title">A general&#8209;purpose research platform for time&#8209;domain computational electromagnetics</h1>
+					<p class="hero-sub"><strong>gprMax</strong> solves Maxwell&rsquo;s equations with the finite-difference
+						time-domain (FDTD) method. It is used for ground-penetrating radar, antennas and microwaves,
+						scattering, bioelectromagnetics and radiometry. Write a model as a Python script or a text
+						input file, and run it on CPUs, GPUs or a cluster.</p>
+					<div class="install">
+						<code class="install-cmd"><span class="install-prompt" aria-hidden="true">$ </span><span id="install-cmd">pip install gprMax</span></code>
+						<button type="button" class="copy-btn" data-copy="#install-cmd" hidden>Copy</button>
+					</div>
+					<p class="hero-actions">
+						<a class="btn" href="{{ site.install_url }}">Get started</a>
+						<a href="#quick-start">Quick start</a>
+						<a href="{{ site.docs_url }}">Documentation</a>
+						<a href="{{ site.repo_url }}">GitHub
+							{%- if site.data.project.stars %} <span class="hero-stars"><span aria-hidden="true">&#9733;</span>&nbsp;{% include thousands.html n=site.data.project.stars %}<span class="visually-hidden"> stars</span></span>{% endif -%}
+						</a>
+					</p>
+				</div>
 
-{% include sidebar.html %}
+				{%- comment -%}
+				  The loop is gprMax output: tools/figures/hero_wavefield.py is the
+				  model and render_hero.py the renderer. The two posters are the
+				  no-JavaScript and reduced-motion picture; js/hero.js fetches the
+				  video for the current theme after the page has loaded. Label
+				  positions are the model's own coordinates as percentages of the
+				  0.90 x 0.60 m frame.
+				{%- endcomment %}
+				<div class="hero-visual" role="figure" aria-labelledby="hero-caption">
+					<div class="hero-frame" id="hero-frame" data-video="{{ '/images/hero/wavefield' | relative_url }}">
+						<img class="only-light" src="{{ '/images/hero/wavefield-light.webp' | relative_url }}"
+							alt="A pulse spreading from a source at the ground surface and scattering from a buried pipe and a void"
+							width="900" height="600" fetchpriority="high" />
+						<img class="only-dark" src="{{ '/images/hero/wavefield-dark.webp' | relative_url }}"
+							alt="A pulse spreading from a source at the ground surface and scattering from a buried pipe and a void"
+							width="900" height="600" loading="lazy" />
+						<video class="hero-video" muted loop playsinline preload="none" width="900" height="600"
+							aria-hidden="true" tabindex="-1"></video>
+						<span class="hero-label" style="left: 2.5%; top: 4%;">air</span>
+						<span class="hero-label" style="left: 2.5%; top: 26.5%;">soil</span>
+						<span class="hero-label" style="left: 2.5%; bottom: 3.5%;">wet soil</span>
+						<span class="hero-label hero-label-source" style="left: 44.4%; top: 23.3%;">source</span>
+						<span class="hero-label hero-label-mid" style="left: 35%; top: 61.7%;">air-filled void</span>
+						<span class="hero-label hero-label-mid" style="left: 72.6%; top: 55%;">metal pipe</span>
+						<button type="button" class="hero-toggle" id="hero-toggle" hidden></button>
+					</div>
+					<p class="hero-caption" id="hero-caption">One example simulation: the electric field of a 1.2&nbsp;GHz pulse
+						spreading through layered soil and scattering from a metal pipe and a void. 150,400 cells and
+						7.5&nbsp;ns of propagation, solved in about four seconds on a desktop CPU and shown at one
+						nanosecond a second. Gain rises with time, and the colour scale is compressed, so the weaker
+						reflections stay visible.</p>
+				</div>
+			</section>
 
-			<p class="page-lede"><strong>gprMax</strong> is a free, open-source research platform for time-domain
-				computational electromagnetics. It solves Maxwell&rsquo;s equations with the finite-difference
-				time-domain (FDTD) method, for ground-penetrating radar, antennas and microwaves, scattering,
-				bioelectromagnetics, and radiometry
-				(<a href="{{ '/about.shtml' | relative_url }}">about the software</a>). The peer-reviewed studies
-				below span planetary radar, glaciology, antennas, civil infrastructure, and biomedical imaging
-				&mdash; a selection from more than {% include pubcount.html %}
+{% include sidebar.html get=false %}
+
+			<h2 id="showcase">What people are doing with gprMax</h2>
+			<p class="section-lede">Peer-reviewed studies from planetary radar, glaciology, antennas, civil
+				infrastructure and biomedical imaging &mdash; a selection from more than {% include pubcount.html %}
 				<a href="{{ '/publications.shtml' | relative_url }}">publications</a> citing gprMax.</p>
+
+			{%- comment -%}
+			  Filled in by js/showcase.js from the cards' own category pills, so
+			  a new category needs no edit here. Hidden without JavaScript.
+			{%- endcomment %}
+			<div class="showcase-filter" id="showcase-filter" role="group" aria-label="Filter the showcase by field" hidden></div>
 
 			<div class="showcase-grid-wrap">
 				<div class="showcase-roster">
@@ -398,6 +454,11 @@ body_id: home
 							var j = Math.floor(Math.random() * (i + 1));
 							var tmp = cards[i]; cards[i] = cards[j]; cards[j] = tmp;
 						}
+						// A card that was linked to (/#rimfax) leads, so it is
+						// where the reader lands once its write-up is closed.
+						var linked = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+						var at = cards.indexOf(linked);
+						if (at > 0) { cards.unshift(cards.splice(at, 1)[0]); }
 						// appendChild moves nodes, so this reorders in one pass
 						var frag = document.createDocumentFragment();
 						cards.forEach(function (c) { frag.appendChild(c); });
@@ -406,4 +467,199 @@ body_id: home
 				</script>
 			</div>
 
+			<p class="showcase-suggest">Used gprMax in published work?
+				<a href="{{ site.discussions_url }}/new?category=show-and-tell&amp;title=Showcase%20suggestion%3A%20">Suggest it for the showcase</a>.</p>
+
 			<script src="{{ '/js/showcase.js' | relative_url }}"></script>
+
+			{%- comment -%}
+			  One model, written both ways gprMax accepts: with the Python API
+			  (downloads/bscan.py) and as an input file of hash commands
+			  (downloads/bscan.in). Each file is the one copy of itself: shown
+			  here, offered for download, and the file that was run. Both were
+			  run in gprMax 4.0.2 and gave bit-identical output, which is the
+			  plot in step 3 (tools/figures/render_bscan.py). Change either
+			  and both must be run again.
+
+			  The toggle sets data-input on the section; main.css then hides
+			  whatever is marked data-for the other format, in steps 1 and 2.
+			  Without JavaScript the attribute is never set and both show.
+			{%- endcomment %}
+			<section class="quickstart" id="quick-start" aria-labelledby="quick-start-title">
+				<h2 id="quick-start-title">A first model, from input to result</h2>
+				<p class="section-lede">A model is a Python script or a plain-text input file of hash commands: two
+					ways of writing the same thing. This one is the first worked example in the documentation, a
+					ground-penetrating radar survey. A metal pipe is buried in soil, a 1.5&nbsp;GHz source and a
+					receiver move across the surface, and a trace is recorded at each of 60 positions. It takes
+					about a minute on a desktop CPU.</p>
+
+				<div class="quickstart-grid">
+					<div class="quickstart-step">
+						<div class="step-head">
+							<h3><span class="step-n">1</span> Describe the model</h3>
+							<div class="segmented" id="input-toggle" role="group" aria-label="Show the model as" hidden>
+								<button type="button" data-set="python" aria-pressed="true">Python API</button>
+								<button type="button" data-set="hash" aria-pressed="false">Input file</button>
+							</div>
+						</div>
+						<script>
+							/* Inline, and ahead of the code it switches, so a returning
+							   reader who chose the input file never sees the Python flash
+							   past first. */
+							(function () {
+								var section = document.getElementById('quick-start');
+								var toggle = document.getElementById('input-toggle');
+								var buttons = toggle.querySelectorAll('button');
+								var KEY = 'gprmax-input';
+								function set(mode, remember) {
+									section.setAttribute('data-input', mode);
+									for (var i = 0; i < buttons.length; i++) {
+										buttons[i].setAttribute('aria-pressed',
+											buttons[i].getAttribute('data-set') === mode ? 'true' : 'false');
+									}
+									if (remember) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+								}
+								var saved = null;
+								try { saved = localStorage.getItem(KEY); } catch (e) {}
+								set(saved === 'hash' ? 'hash' : 'python', false);
+								toggle.hidden = false;
+								toggle.addEventListener('click', function (e) {
+									var b = e.target.closest('button[data-set]');
+									if (b) { set(b.getAttribute('data-set'), true); }
+								});
+							})();
+						</script>
+
+						<div class="code-card" data-for="python">
+							<div class="code-card-bar">
+								<span class="code-card-name">bscan.py</span>
+								<a href="{{ '/downloads/bscan.py' | relative_url }}" download>Download</a>
+								<button type="button" class="copy-btn" data-copy="#quickstart-code" hidden>Copy</button>
+							</div>
+							<div id="quickstart-code">
+{% highlight python %}
+{% include_relative downloads/bscan.py %}
+{% endhighlight %}
+							</div>
+						</div>
+
+						{%- capture hash_src %}{% include_relative downloads/bscan.in %}{% endcapture %}
+						<div class="code-card" data-for="hash">
+							<div class="code-card-bar">
+								<span class="code-card-name">bscan.in</span>
+								<a href="{{ '/downloads/bscan.in' | relative_url }}" download>Download</a>
+								<button type="button" class="copy-btn" data-copy="#quickstart-hash" hidden>Copy</button>
+							</div>
+							<div class="highlight" id="quickstart-hash">
+{% include hashcmds.html src=hash_src %}
+							</div>
+						</div>
+					</div>
+
+					<div class="quickstart-step">
+						<h3><span class="step-n">2</span> Run it, then merge and plot the traces</h3>
+						<div class="code-card">
+							<p class="run-label" data-for="python">With bscan.py</p>
+<pre class="shell" id="quickstart-run-python" data-for="python"><code>pip install gprMax
+python bscan.py
+python -m gprMax.toolboxes.Utilities.outputfiles_merge bscan
+python -m gprMax.toolboxes.Plotting.plot_Bscan bscan_merged.h5 Ez</code></pre>
+							<p class="run-label" data-for="hash">With bscan.in</p>
+<pre class="shell" id="quickstart-run-hash" data-for="hash"><code>pip install gprMax
+python -m gprMax bscan.in -n 60 --geometry-fixed
+python -m gprMax.toolboxes.Utilities.outputfiles_merge bscan
+python -m gprMax.toolboxes.Plotting.plot_Bscan bscan_merged.h5 Ez</code></pre>
+						</div>
+
+						<h3><span class="step-n">3</span> Read the result</h3>
+						{%- comment -%}
+						  The image is the data; the axes are drawn here, so they are in
+						  the site's type and follow the theme. Tick positions come from
+						  the run: 60 traces, and 637 samples at 4.717 ps = 3.005 ns.
+						{%- endcomment %}
+						<div class="plot" role="figure" aria-labelledby="quickstart-caption">
+							<span class="plot-ylabel" aria-hidden="true">Time (ns)</span>
+							<div class="plot-box">
+								<img class="only-light" src="{{ '/images/quickstart/bscan-light.webp' | relative_url }}"
+									alt="B-scan: flat bands from the direct wave, and below them a hyperbola from the buried pipe"
+									width="720" height="540" loading="lazy" />
+								<img class="only-dark" src="{{ '/images/quickstart/bscan-dark.webp' | relative_url }}"
+									alt="B-scan: flat bands from the direct wave, and below them a hyperbola from the buried pipe"
+									width="720" height="540" loading="lazy" />
+								<span class="plot-tick plot-tick-y" style="top: 0%;" aria-hidden="true">0</span>
+								<span class="plot-tick plot-tick-y" style="top: 33.28%;" aria-hidden="true">1</span>
+								<span class="plot-tick plot-tick-y" style="top: 66.56%;" aria-hidden="true">2</span>
+								<span class="plot-tick plot-tick-y" style="top: 99.84%;" aria-hidden="true">3</span>
+								<span class="plot-tick plot-tick-x" style="left: 0%;" aria-hidden="true">0</span>
+								<span class="plot-tick plot-tick-x" style="left: 33.33%;" aria-hidden="true">20</span>
+								<span class="plot-tick plot-tick-x" style="left: 66.67%;" aria-hidden="true">40</span>
+								<span class="plot-tick plot-tick-x" style="left: 100%;" aria-hidden="true">60</span>
+								<span class="plot-note" style="left: 4%; top: 16%;" aria-hidden="true">direct wave, source to receiver</span>
+								<span class="plot-note" style="left: 4%; top: 61%;" aria-hidden="true">reflection from the pipe</span>
+							</div>
+							<span class="plot-xlabel" aria-hidden="true">Trace number</span>
+						</div>
+						<p class="plot-caption" id="quickstart-caption">The B-scan those commands produce, redrawn in this site&rsquo;s
+							colours: E<sub>z</sub> at the receiver for each of the 60 positions, on a linear scale of
+							&plusmn;1,210&nbsp;V/m. The script and the input file give identical output. The documentation
+							<a href="{{ site.docs_version_url }}/examples_simple_2D.html#b-scan-from-a-metal-cylinder">builds
+							this model step by step</a>.</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="examples" id="examples" aria-labelledby="examples-title">
+				<h2 id="examples-title">Examples to start from</h2>
+				<p class="section-lede">Runnable models from the documentation, from antennas and microwave devices to
+					scattering and ground-penetrating radar, each explained step by step.</p>
+
+				<ul class="example-grid">
+					<li><a class="example-card" href="{{ site.docs_version_url }}/examples_antennas.html#wire-dipole-antenna-model">
+							<img class="example-thumb" src="{{ '/images/examples/wire-dipole.webp' | relative_url }}" alt="" width="720" height="480" loading="lazy" />
+							<span class="example-body">
+								<span class="showcase-tag">Antennas</span>
+								<span class="example-title">Wire dipole, from S<sub>11</sub> to radiation pattern</span>
+								<span class="example-sum">A half-wave dipole fed through a 50&nbsp;&Omega; port: reflection coefficient, input impedance, directivity and gain.</span>
+							</span></a></li>
+					<li><a class="example-card" href="{{ site.docs_version_url }}/eigenmode_port.html#example-3-a-pyramidal-horn-antenna">
+							<img class="example-thumb" src="{{ '/images/examples/horn-antenna.webp' | relative_url }}" alt="" width="720" height="480" loading="lazy" />
+							<span class="example-body">
+								<span class="showcase-tag">Microwave</span>
+								<span class="example-title">A horn antenna fed by a waveguide port</span>
+								<span class="example-sum">The TE<sub>10</sub> mode launched into a pyramidal horn from 8 to 12&nbsp;GHz: S-parameters, and directivity and gain at 10&nbsp;GHz.</span>
+							</span></a></li>
+					<li><a class="example-card" href="{{ site.docs_version_url }}/examples_advanced.html#pec-sphere-radar-cross-section">
+							<img class="example-thumb" src="{{ '/images/examples/rcs-sphere.webp' | relative_url }}" alt="" width="720" height="480" loading="lazy" />
+							<span class="example-body">
+								<span class="showcase-tag">Scattering</span>
+								<span class="example-title">Radar cross section of a metal sphere</span>
+								<span class="example-sum">Plane-wave illumination and a near-to-far-field transform, checked against the analytical Mie series.</span>
+							</span></a></li>
+					<li><a class="example-card" href="{{ site.docs_version_url }}/examples_antennas.html#b-scan-with-a-bowtie-antenna-model">
+							<img class="example-thumb" src="{{ '/images/examples/bscan-antenna.webp' | relative_url }}" alt="" width="720" height="480" loading="lazy" />
+							<span class="example-body">
+								<span class="showcase-tag">GPR</span>
+								<span class="example-title">B-scan with an antenna model</span>
+								<span class="example-sum">A model of an antenna similar to a GSSI 1.5&nbsp;GHz unit surveys a buried metal cylinder, one trace every 5&nbsp;mm.</span>
+							</span></a></li>
+					<li><a class="example-card" href="{{ site.docs_version_url }}/examples_advanced.html#building-a-heterogeneous-soil">
+							<img class="example-thumb" src="{{ '/images/examples/soil.webp' | relative_url }}" alt="" width="720" height="480" loading="lazy" />
+							<span class="example-body">
+								<span class="showcase-tag">Materials</span>
+								<span class="example-title">Heterogeneous soil with a rough surface</span>
+								<span class="example-sum">Fifty dispersive materials from a soil mixing model, distributed stochastically through the ground.</span>
+							</span></a></li>
+					<li><a class="example-card" href="{{ site.docs_version_url }}/inc_STLtoVoxel.html#example">
+							<img class="example-thumb" src="{{ '/images/examples/stl-import.webp' | relative_url }}" alt="" width="720" height="480" loading="lazy" />
+							<span class="example-body">
+								<span class="showcase-tag">Geometry</span>
+								<span class="example-title">Import a CAD model</span>
+								<span class="example-sum">An STL file &mdash; here the Stanford bunny &mdash; converted to a voxel mesh and placed in a model.</span>
+							</span></a></li>
+				</ul>
+				<p class="examples-more"><a href="{{ site.docs_url }}">All examples and the user guide &rarr;</a>
+					<a href="{{ site.youtube_url }}">Video tutorials &rarr;</a></p>
+			</section>
+
+			<script defer src="{{ '/js/hero.js' | relative_url }}"></script>
+			<script defer src="{{ '/js/copy.js' | relative_url }}"></script>

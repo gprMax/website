@@ -14,8 +14,32 @@ bib: true
 		as of version 3; version 4 extends considerably beyond it, so please also cite the references for
 		any specific capabilities you have used:</p>
 	<ol>
-		<li><strong>Warren, C., Giannopoulos, A., & Giannakis, I. (2016). gprMax: Open source software to simulate electromagnetic wave propagation for Ground Penetrating Radar, <em>Computer Physics Communications</em>, <em>209</em>, 163-170,</strong> <a href="http://dx.doi.org/10.1016/j.cpc.2016.08.020">10.1016/j.cpc.2016.08.020</a>.</li>
+		<li><strong>Warren, C., Giannopoulos, A., & Giannakis, I. (2016). gprMax: Open source software to simulate electromagnetic wave propagation for Ground Penetrating Radar, <em>Computer Physics Communications</em>, <em>209</em>, 163-170.</strong>
+			<a class="doi-badge" href="https://doi.org/10.1016/j.cpc.2016.08.020"><span class="doi-badge-key">DOI</span><span class="doi-badge-value">10.1016/j.cpc.2016.08.020</span></a></li>
 	</ol>
+	{%- comment -%}
+	  The same reference as [1] above, field for field. The repository's
+	  CITATION.cff is what GitHub's "Cite this repository" button reads.
+	{%- endcomment %}
+	<div class="code-card cite-card">
+		<div class="code-card-bar">
+			<span class="code-card-name">BibTeX for [1]</span>
+			<a href="{{ site.repo_url }}/blob/master/CITATION.cff">CITATION.cff</a>
+			<button type="button" class="copy-btn" data-copy="#cite-bibtex" hidden>Copy</button>
+		</div>
+{%- comment %} raw: BibTeX's doubled braces are Liquid's output tag {% endcomment %}
+<pre id="cite-bibtex"><code>{% raw %}@article{warren2016gprmax,
+  title   = {{gprMax}: Open source software to simulate electromagnetic
+             wave propagation for {Ground Penetrating Radar}},
+  author  = {Warren, Craig and Giannopoulos, Antonios and
+             Giannakis, Iraklis},
+  journal = {Computer Physics Communications},
+  volume  = {209},
+  pages   = {163--170},
+  year    = {2016},
+  doi     = {10.1016/j.cpc.2016.08.020}
+}{% endraw %}</code></pre>
+	</div>
 	<details>
 		<summary>
 			<h3>References for specific features</h3>
@@ -60,3 +84,5 @@ bib: true
 	</div>
 
 	<table id="pubTable" class="display" style="width:100%"></table>
+
+	<script defer src="{{ '/js/copy.js' | relative_url }}"></script>
