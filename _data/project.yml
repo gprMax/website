@@ -3,6 +3,6 @@
 # not this. A source that could not be reached keeps its last value.
 #   version  latest release on PyPI
 #   stars    GitHub stars on gprMax/gprMax
-updated: "2026-12-26"
+updated: "2026-12-27"
 version: "4.0.2"
-stars: 922
+stars: 923
